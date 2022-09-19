@@ -1,3 +1,4 @@
+- [이전 스터디 예시](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki)
 - [아이템 리스트](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/item-list)
 
 # 1주차
