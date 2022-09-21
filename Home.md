@@ -5,11 +5,11 @@
 # 1주차
 - [김유철](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoochul-week01)
   - 아이템 18. 상속보다는 컴포지션을 사용하라
-- [강대혁]()
+- [강대혁](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/daehyeok-week01)
   - 아이템 1. 생성자 대신 정적 팩터리 메서드를 고려하라
-- [안유진]()
+- [안유진](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoojin-week01)
   - 아이템 57. 지역변수의 범위를 최소화하라
-- [박태영]()
+- [박태영](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/taeyoung-week01)
   - 1
-- [장서윤]()
+- [장서윤](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/seoyoon-week01)
   - 아이템 20. 추상 클래스보다는 인터페이스를 우선하라
