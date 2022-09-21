@@ -6,7 +6,7 @@
 - [김유철](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoochul-week01)
   - 아이템 18. 상속보다는 컴포지션을 사용하라
 - [강대혁]()
-  - 1
+  - 아이템 1. 생성자 대신 정적 팩터리 메서드를 고려하라
 - [안유진]()
   - 아이템 57. 지역변수의 범위를 최소화하라
 - [박태영]()
