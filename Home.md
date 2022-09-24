@@ -10,6 +10,6 @@
 - [안유진](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoojin-week01)
   - 아이템 57. 지역변수의 범위를 최소화하라
 - [박태영](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/taeyoung-week01)
-  - 1
+  - 아이템 5. 자원을 직접 명시하지 말고 의존 객체 주입을 사용하라
 - [장서윤](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/seoyoon-week01)
   - 아이템 20. 추상 클래스보다는 인터페이스를 우선하라
