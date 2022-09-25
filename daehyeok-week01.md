@@ -29,7 +29,43 @@ public class LottoFactory() {
 
 ### 2. 호출될 때마다 인스턴스를 새로 생성하지 않아도 됨.
 인스턴스를 미리 만들어 놓거나 새로 생성한 인스턴스를 캐싱하여 재활용하는 식으로 불필요한 객체 생성을 피할 수 있음.
+
 ex) 싱글톤 패턴
+```java
+public class CompanyInfo {
+    private static CompanyInfo instance;
+
+    private String companyName;
+    private String companyAddr;
+
+    private CompanyInfo() {};
+
+    public static CompanyInfo getInstance() {
+        if (instance == null) {
+            synchronized (CompanyInfo.class) {
+                instance = new CompanyInfo();
+            }
+        }
+        return instance;
+    }
+
+    public String getCompanyName() {
+        return companyName;
+    }
+
+    public String getCompanyAddr() {
+        return companyAddr;
+    }
+
+    public void setCompanyName(String companyName) {
+        this.companyName = companyName;
+    }
+
+    public void setCompanyAddr(String companyAddr) {
+        this.companyAddr = companyAddr;
+    }
+}
+```
 
 싱글톤이란? 생성자가 여러 차례 호출되어도 실제로 생성되는 객체의 인스턴스는 하나이며, 최초 생성 이후에 호출된 생성자는 최초에 생성한 객체를 리턴하는 패턴
 (자바에서는 생성자를 private로 선언해서 생성 불가하게 하고, getinstance()메서드로 받아서 사용)
