@@ -8,24 +8,19 @@
 ## 안티패턴 : 정적 유틸리티, 싱글턴을 잘못 사용한 사례
 
 - 사전을 참조하는 맞춤법 검사기
-  - 언어별로 업무별로 다양한 사전을 참조해야 한다
+  - 언어별로 업무별로 다양한 사전을 참조해야 한다면
   - 정적 유틸리티 또는 싱글턴 클래스는 유연하게 대응하기 어렵다 :thumbsdown:
     - 정적 유틸리티 : 생성자를 private으로 감추고, 정적 멤버를 정적 메서드로 조회
     - 싱글턴 : 생성자를 private으로 감추고, 객체를 클래스 내부 정적 멤버로 생성/조회 
   - 둘 다 사전을 하나만 사용한다고 가정하기 때문에
   - 게다가 테스트용 사전이 필요하다면?
 
-  
-
 - 클라이언트 코드
-
 ```java
-SpellChecker spellChecker = new SpellChecker(); //언제나 같은 사전을 사용함
-spellChecker.isValid("마춤뻡");
+SpellChecker.isValid("마춤뻡");
 ```
 
 - 코드 5-1 정적 유틸리티 사례
-
 ```java
 public class SpellChecker {
     private static final Lexicon dictionary = ...;
@@ -38,7 +33,6 @@ public class SpellChecker {
 ```
 
 - 코드 5-2 싱글턴 사례
-
 ```java
 public class SpellChecker {
     private final Lexicon dictionary = ...;
@@ -52,17 +46,13 @@ public class SpellChecker {
 ```
 
 
-
 ## 바른패턴 : 의존 객체 주입을 사용
 
 - 의존객체주입
   - 인스턴스를 생성할 때, 생성자에 필요한 자원을 넘겨주는 방식 :thumbsup:
   - 의존성이 수 천개나 되는 큰 프로젝트에서는 복잡도를 높인다 (그리고 순환참조 문제...)
 
-
-
 - 의존성주입
-
 ```java
 public class SpellChecker {
 
@@ -76,7 +66,6 @@ public class SpellChecker {
     public List<String> suggestions(String typo) {...}
 }
 ```
-
 ```java
 //클라이언트
 Lexicon lexicon = ...; //Lexicon객체 생성
@@ -84,10 +73,7 @@ SpellChecker spellChecker = new SpellChecker(lexicon); //주입
 spellChecker.isValid("마춤뻡"); //false
 ```
 
-  
-
 - 싱글턴 + 정적 팩토리를 활용한 의존성주입
-
 ```java
 public class SpellChecker {
     private final Lexicon dictionary = ...;
@@ -116,17 +102,12 @@ SpellChecker spellChecker = new SpellChecker(lexicon); //주입
 spellChecker.isValid("마춤뻡"); //false
 ```
 
-  
-
 - 빌더를 활용한 의존성주입
-
 ```java
 //클라이언트
 SpellChecker spellChecker = SpellChecker.locale(kr).domain(java).build();
 spellChecker.isValid("마춤뻡"); //false
 ```
-
-  
 
 - 팩터리/Supplier를 넘겨 의존성주입
   - 한정적 와일드카드를 사용해 팩터리 타입 매개변수를 제한
@@ -134,10 +115,10 @@ spellChecker.isValid("마춤뻡"); //false
     - **Supplier** : 람다를 메서드 매개변수로 받기 위한 인터페이스의 한 종류이다. 이러한 인터페이스를 '함수형 인터페이스'라고 부르는데 추상 메서드가 반드시 하나여야 한다. 람다는 함수형 인터페이스의 구현체로 취급되어 자바에서도 함수를 '일급객체', 다시 말해 메서드의 매개변수로 전달할 수 있다.
     - **한정적 와일드카드** : `<? extends Foo>`, `<? super Foo>`
     - **비한정적 와일드카드** : `<?>`
-
 ```java
 //클라이언트
-SpellChecker spellChecker = new  SpellChecker(()->{
+SpellChecker spellChecker = new  SpellChecker(
+  ()->{
   //Lexicon을 생성하는 코드
   //return lexicon
 });
@@ -153,11 +134,8 @@ spellChecker.isValid("마춤뻡"); //false
   - 공유되는 자원인데, 언제/어떻게 생성됐는지도 모른다.
 
 - 스프링에서 의존성 주입하기
-
   - 참조 : [book-effective-java/5_자원을_직접_명시하지_말고_의존 객체_주입을_사용하라_안송이.md at main · Meet-Coder-Study/book-effective-java (github.com)](https://github.com/Meet-Coder-Study/book-effective-java/blob/main/2장/5_자원을_직접_명시하지_말고_의존 객체_주입을_사용하라_안송이.md)
-
   - 의존성주입 적용전/후
-
     ```java
     @Service
     public class ShopService{
@@ -167,7 +145,6 @@ spellChecker.isValid("마춤뻡"); //false
     		}
     }
     ```
-
     ```java
     @Service
     public class ShopService{
@@ -180,9 +157,7 @@ spellChecker.isValid("마춤뻡"); //false
     		}
     }
     ```
-
   - 테스트코드
-
     ```java
     @Test
     public class testFindAll(){
@@ -191,9 +166,7 @@ spellChecker.isValid("마춤뻡"); //false
     		shopService.findAll();
     }
     ```
-
   - 의존성주입 방법
-
     ```java
     //생성자
     @Service
@@ -223,7 +196,6 @@ spellChecker.isValid("마춤뻡"); //false
     ```
 
 - 스프링 의존성주입 방법별 장단점 (참조: 김영한님 JPA강의)
-
   - 생성자 의존성 주입
     - 장점
       - ==**필수적으로 사용해야 하는 레퍼런스 없이는 인스턴스를 만들지 못하도록 강제함**==
@@ -253,3 +225,4 @@ spellChecker.isValid("마춤뻡"); //false
       - 생성자 주입 방법과 Setter 주입 방법을 적절하게 상황에 맞게 분배하여 사용
     - 단점
       - **의존성 주입 대상 필드가 final 선언 불가**
+
