@@ -2,6 +2,25 @@
 
 인스턴스를 생성하는 기본적인 방법은 public 생성자를 사용하는 방법이지만, 해당 클래스의 인스턴스를 리턴하는 정적 팩터리 메서드(객체 생성의 역할을 하는 클래스 메서드)를 사용하는 방법도 있다.
 
+`java`
+public class LottoFactory() {
+  private static final int LOTTO_SIZE = 6;
+
+  private static List<LottoNumber> allLottoNumbers = ...; // 1~45까지의 로또 넘버
+
+  public static Lotto createAutoLotto() {
+    Collections.shuffle(allLottoNumbers);
+    return new Lotto(allLottoNumbers.stream()
+            .limit(LOTTO_SIZE)
+            .collect(Collectors.toList()));
+  }
+
+  public static Lotto createManualLotto(List<LottoNumber> lottoNumbers) {
+    return new Lotto(lottoNumbers);
+  }
+  ...
+}
+
 ## 정적 팩토리 메서드의 장점
 ### 1. 객체 특성에 대한 정확한 명칭 사용 가능
 - 생성자와 매개변수 만으로는 해당 객체가 어떤 기능을 하는지 정확히 파악하기 어려울 수 있음.
