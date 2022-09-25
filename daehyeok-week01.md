@@ -150,7 +150,7 @@ public class MainCar{
  하단의 예제와 같이 메소드와 리턴 타입만 정해두고 실제 반환할 클래스는 나중에 구현해서 사용할 수 있으므로 유연성이 높음.
 ```java
 private Class<?> nextProviderClass() {
-    return Class.forName(cn, false, loader);
+    return Class.forName(클래스명 변수);
 }
 ```
 
