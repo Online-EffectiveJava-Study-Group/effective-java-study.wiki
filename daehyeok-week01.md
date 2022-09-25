@@ -149,7 +149,7 @@ public class MainCar{
 ### 5. 정적 팩토리 메소드를 작성하는 시점에는 반환할 객체의 클래스가 존재하지 않아도 됨.
  하단의 예제와 같이 메소드와 리턴 타입만 정해두고 실제 반환할 클래스는 나중에 구현해서 사용할 수 있으므로 유연성이 높음.
 ```java
-private Class<?> nextProviderClass() {
+private Class<?> ProvideClass() {
     return Class.forName(클래스명);
 }
 ```
