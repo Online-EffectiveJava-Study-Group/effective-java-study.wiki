@@ -48,36 +48,39 @@ public class CompanyInfo {
         }
         return instance;
     }
-
-    public String getCompanyName() {
-        return companyName;
-    }
-
-    public String getCompanyAddr() {
-        return companyAddr;
-    }
-
-    public void setCompanyName(String companyName) {
-        this.companyName = companyName;
-    }
-
-    public void setCompanyAddr(String companyAddr) {
-        this.companyAddr = companyAddr;
-    }
+    ···
 }
 ```
 
-싱글톤이란? 생성자가 여러 차례 호출되어도 실제로 생성되는 객체의 인스턴스는 하나이며, 최초 생성 이후에 호출된 생성자는 최초에 생성한 객체를 리턴하는 패턴
-(자바에서는 생성자를 private로 선언해서 생성 불가하게 하고, getinstance()메서드로 받아서 사용)
+싱글톤이란?
+생성자가 여러 차례 호출되어도 실제로 생성되는 객체의 인스턴스는 하나이며, 최초 생성 이후에 호출된 생성자는 최초에 생성한 객체를 리턴하는 패턴
+(자바에서는 생성자를 private로 선언해서 생성 불가하게 하고, getinstance() 메서드로 받아서 사용)
 
 싱글톤을 사용하는 이유 
-1. 필요할때마다 인스턴스를 생성하게 되면 계속해서 생성된 클래스들이 메모리를 차지하기 때문에 낭비가 될 수 있음.
-따라서 싱글톤으로 딱 한번 클래스를 생성하여 재활용을 하게 되면 고정된 메모리 영역을 사용하기 때문에 메모리낭비 방지
+1. 필요할 때마다 인스턴스를 생성하게 되면 계속해서 생성된 클래스들이 메모리를 차지하기 때문에 낭비가 될 수 있음.
+   싱글톤으로 딱 한번 클래스를 생성하여 재활용을 하게 되면 고정된 메모리 영역을 사용하기 때문에 메모리낭비 방지
 2. 인스턴스가 전역으로 사용되기 때문에 다른 클래스간 데이터 공유가 쉬움.
--> 멀티쓰레드 환경의 경우 동시에 접근하면 문제가 될 수 있기 때문에 getInstance 호출 시 synchronized를 걸어주거나,  LazyHolder singleton 패턴을 사용
-- synchronized
+-> 멀티쓰레드 환경의 경우 동시에 접근하면 문제가 될 수 있기 때문에 getInstance 호출 시 synchronized 혹은 LazyHolder 방식을 사용.
 
-- LazyHolder singleton 방식
+ 1) synchonized 방식 (현재 권장하지 않는 방식)
+  - 한 스레드가 사용 중인 객체를 다른 스레드에서 동시에 접근할 수 없도록 잠금을 걸어두는 방식
+   Thread A와 Thread B가 있다고 하자. Thread A가 instance의 생성을 완료하기 전에 메모리 공간에 할당이 가능하기 때문에,
+   Thread B가 할당된 것을 보고 instance를 사용하려고 하나 생성과정이 모두 끝난 상태가 아니기 때문에 오동작할 수 있음.
+
+ 2) LazyHolder 방식
+  - 객체가 필요할 때로 초기화를 미루는 방식
+```java
+public class Singleton {
+  private Singleton() {}
+  public static Singleton getInstance() {
+    return LazyHolder.INSTANCE;
+  }
+  
+  private static class LazyHolder {
+    private static final Singleton INSTANCE = new Singleton();  
+  }
+}
+```
 
 단점은? 자원을 공유하고 있으므로 테스트 및 변경이 어려움.
 
