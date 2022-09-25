@@ -63,7 +63,7 @@ public class CompanyInfo {
 -> 멀티쓰레드 환경의 경우 동시에 접근하면 문제가 될 수 있기 때문에 getInstance 호출 시 synchronized 혹은 LazyHolder 방식을 사용.
 
  1) synchonized 방식 (현재 권장하지 않는 방식)
-  - 한 스레드가 사용 중인 객체를 다른 스레드에서 동시에 접근할 수 없도록 잠금을 걸어두는 방식
+  - 모든 쓰레드에 대하여 class를 동기화
    Thread A와 Thread B가 있다고 하자. Thread A가 instance의 생성을 완료하기 전에 메모리 공간에 할당이 가능하기 때문에,
    Thread B가 할당된 것을 보고 instance를 사용하려고 하나 생성과정이 모두 끝난 상태가 아니기 때문에 오동작할 수 있음.
 
@@ -82,28 +82,77 @@ public class Singleton {
 }
 ```
 
-단점은? 자원을 공유하고 있으므로 테스트 및 변경이 어려움.
+Singleton 클래스에는 LazyHolder 클래스의 변수가 없기 때문에 Singleton 클래스 로딩 시 LazyHolder 클래스를 초기화하지 않는다.
+LazyHolder 클래스는 Singleton 클래스의 getInstance() 메서드에서 LazyHolder.INSTANCE를 참조하는 순간 Class가 로딩되며 초기화가 진행된다.
+Class를 로딩하고 초기화하는 시점은 thread-safe를 보장하기 때문에 thread-safe 하면서 성능도 보장
 
 ### 3. 반환하고자 하는 타입의 하위 타입이기만 하면 어떤 타입을 반환하던 상관없음.
 생성자를 사용하면 생성되는 객체의 클래스가 하나로 고정되나,
 정적 팩토리 메소드를 사용하면 반환할 객체의 클래스를 자유롭게 선택 할 수 있는 유연성을 가질 수 있음.
+```java
+public interface Car {
+    static Car Spark() {
+        return new Spark();
+    }
 
+    static Car Sonata() {
+        return new Sonata();
+    }
+
+    void drive();
+}
+
+class Spark implements Car {
+    public void drive() {
+        System.out.println("경차입니다.");
+    }
+}
+
+class Sonata implements Car {
+    public void drive() {
+        System.out.println("중형차입니다.");
+    }
+}
+```
 -> 반환하는 객체(Spark/Sonata)가 Car 인터페이스를 구현하고 있으므로 정상 반환
 
 
 ### 4. 입력 매개변수에 따라 다른 클래스의 객체를 반환할 수 있음.
+```java
+public interface Car {
+    void drive();
 
+    static Car carSizeCheck(int carSize)
+    {
+        if(carSize < 100)
+            return new Spark();
+        else
+            return new Sonata();
+    };
+}
+```
 인터페이스에 정적메소드를 추가하여, 자동차 사이즈에 따라 인스턴스가 유동적으로 생성되도록 정적 팩토리 메소드 셋팅
 
+```java
+public class MainCar{
+    public static void main(String[] args) {
+        Car car = Car.carSizeCheck(50);
 
+        car.drive();
 
-
-
+    }
+}
+```
+-> 매개변수가 100 이하인 경우 Spark 객체 생성 / 100 이상인 경우 Sonata 객체 생성
 -> 입력된 매개변수에 따라 결과값이 바뀌는 것을 알 수 있음.
 
 ### 5. 정적 팩토리 메소드를 작성하는 시점에는 반환할 객체의 클래스가 존재하지 않아도 됨.
  하단의 예제와 같이 메소드와 리턴 타입만 정해두고 실제 반환할 클래스는 나중에 구현해서 사용할 수 있으므로 유연성이 높음.
-
+```java
+private Class<?> nextProviderClass() {
+    return Class.forName(cn, false, loader);
+}
+```
 
 ## 정적 팩토리 메서드의 단점 
 - 상속을 하려면 생성자의 접근제한자가 public or protected 여야 하는데 정적 팩토리 메서드를 사용하면 하위 클래스를 생성할 수 없음.
