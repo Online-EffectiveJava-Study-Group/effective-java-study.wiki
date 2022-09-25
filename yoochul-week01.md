@@ -158,7 +158,9 @@ public class ForwardingSet<E> implements Set<E> {
 }
 ```
 
- 이러한 구조는 기존 클래스에 새로운 기능을 덧씌운다는 뜻에서 **데코레이터 패턴**이라고 부릅니다.
+다른 Set에 계측 기능(새로운 기능)을 덧씌운다는 뜻에서 데코레이터 패턴(Decorator pattern)이라고 한다.
+
+
 
 ## 데코레이터 패턴도 확인해보자. - 도형
 [링크](https://www.tutorialspoint.com/design_pattern/decorator_pattern.htm)
@@ -227,8 +229,6 @@ static void walk(Set<Dog> dogs) {
     ... // Within this method use iDogs instead of dogs
 }
 ```
-
-다른 Set 인스턴스를 감싸고(wrap) 있다는 뜻에서 InstrumentedSet 같은 클래스를 **래퍼 클래스**라 하며, 다른 Set에 계측 기능을 덧씌운다는 뜻에서 **데코레이터 패턴**(Decorator pattern)이라고 한다. 
 
 
 > 핵심정리
