@@ -23,6 +23,6 @@
 - [박태영](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/taeyoung-week02)
   - 아이템 7. 다 쓴 객체 참조를 해제하라
 - [장서윤](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/seoyoon-week02)
-  - a
+  - 아이템 15. 클래스와 멤버의 접근 권한을 최소화하라
 - [김유철](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoochul-week02)
   - a
