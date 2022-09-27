@@ -1,4 +1,4 @@
-
+# 과도한 동기화는 피하라
 - 과도한 동기화는 `성능저하`, `교착상태`,  `예측할 수 없는 동작`의 원인이 된다.
 
 ## 외계인 메서드
@@ -108,7 +108,7 @@ public static void main(String[] args){
 
 - 하지만 다음과 같이 `동기화 블록 안의 코드를 재정의`하면 문제가 발생한다. 
 - 이 코드는 집합에 추가된 정숫값을 출력하다가, 값이 23이면 자기 자신을 제거한다.
-    - 오류: 23까지 출력한 다음 `ConcurrentModificationException`을 던진다
+    - 오류: 23까지 출력한 다음 [ConcurrentModificationException](https://www.baeldung.com/java-concurrentmodificationexception)을 던진다
     - 원인: 관찰자의 added 메서드 호출이 일어난 시점이, notifyElementAdded가 관찰자들의 리스트를 순회하는 도중이기 때문이다. <br />
     notifyElementAdded 메서드에서 수행하는 순회는 동기화 블록 안에 있어 동시 수정이 일어나지 않도록 보장하지만, <br />
     정작 자신이 콜백을 거쳐 되돌아와 수정하는 것까지는 막지 못한다
