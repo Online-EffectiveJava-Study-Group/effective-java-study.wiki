@@ -85,6 +85,12 @@ public class HashSet<E> extends AbstractSet<E>
 ```
 
 ```java
+public abstract class AbstractSet<E> extends AbstractCollection<E> implements Set<E> {
+	//...
+}
+```
+
+```java
 public abstract class AbstractCollection<E> implements Collection<E> {
   //...
   public boolean addAll(Collection<? extends E> c) {
