@@ -18,7 +18,7 @@
 
 # 2주차
 - [강대혁](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/daehyeok-week02)
-  - a
+  - 아이템 2. 생성자에 매개변수가 많다면 빌더를 고려하라
 - [안유진](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoojin-week02)
   - a
 - [박태영](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/taeyoung-week02)
