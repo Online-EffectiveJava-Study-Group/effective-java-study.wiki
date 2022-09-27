@@ -1,6 +1,7 @@
 # 0주차 들어가기
 - [이전 스터디 예시](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki)
 - [아이템 리스트](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/item-list)
+- [벌금 기록](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/penalty-record)
 
 # 1주차
 - [김유철](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoochul-week01)
