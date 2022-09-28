@@ -20,7 +20,7 @@
 - [강대혁](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/daehyeok-week02)
   - 아이템 2. 생성자에 매개변수가 많다면 빌더를 고려하라
 - [안유진](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoojin-week02)
-  - a
+  - 아이템 58. 전통적인 for 문보다는 for-each 문을 사용하라
 - [박태영](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/taeyoung-week02)
   - 아이템 7. 다 쓴 객체 참조를 해제하라
 - [장서윤](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/seoyoon-week02)
