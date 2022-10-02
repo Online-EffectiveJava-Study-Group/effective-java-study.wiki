@@ -124,7 +124,7 @@ public class Car {
     private String navigation; //선택
 
     //생성자 파라미터로 builder 사용
-    private CarBuilderEx(CarBuilder builder) {
+    private Car(CarBuilder builder) {
         this.model = builder.model;
         this.body = builder.body;
         this.wheels = builder.wheels;
