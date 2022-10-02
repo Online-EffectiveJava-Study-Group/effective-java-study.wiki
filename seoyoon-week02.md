@@ -16,3 +16,97 @@
 - 소프트웨어 **재사용성**을 높인다.
 - 큰 시스템을 제작하는 **난이도를 낮춰**준다. 시스템 전체가 아직 완성되지 않은 상태에서도 개별컴포넌트의 동작을 검증할 수 있기 때문이다.
 
+
+
+### 캡슐화의 핵심은 '접근제어자'
+
+private : 멤버를 선언한 톱레벨 클래스에서만 접근가능
+
+package-private : 멤버가 소속된 패키지 안의 모든 클래스에서 접근 가능
+
+protected : package-private + 하위클래스에서 접근 가능
+
+public : 모든 곳에서접근 가능
+
+
+![image](https://user-images.githubusercontent.com/97775836/193454245-af8ebe73-a8ba-4661-acde-8d90a6d26aea.png)
+
+
+
+자바에서 제공하는 정보 은닉을 위한장치 중 하나는 접근 제어 메커니즘이다.
+
+클래스, 인터페이스, 멤버의 접근성(접근 허용 범위 private, protected, public)를 명시한다. 
+
+기본 원칙은 **모든 클래스와 멤버의 접근성을 가능한 좁혀야한다.** 소프트웨어가 올바르게 동작할때 가장 낮은 접근 수준을 부여해야한다.
+
+
+
+### 톱 레벨 클래스와 인터페이스
+
+가장 바깥의 톱레벨 클래스와 인터페이스에 부여할 수 있는 접근 수준은 package-private과 public 두가지이다. 톱레벨 클래스나 인터페이스를 public으로 선언하면 공개 API가 되며, package-private으로 선언하면 해당 패키지 안에서만 이용할 수 있다.
+
+패키지 외부에서 쓸 이유가 없다면 package-private으로 선언하자. 그래야 이들은 API가 아닌 내부 구현이 되어 언제든 수정할 수 있다.
+
+
+
+### public 클래스의 인스턴스 필드는 public이 되어서는 안된다.
+
+- final이 아닌 public 인스턴스 필드는 그 필드에 담을 수 있는 값을 가변 객체를 참조하거나 final이 아닌 경우 필드의 값을 제한할 수 없다.
+- 스레드 안전하지 않다.
+
+인스턴스 변수는 힙에 할당되며 공유 자원이다. 즉, 모든 스레드가 이 공유자원에 접근할 수 있다.
+
+public 인스턴스 변수는 Foo.resource와 같이 접근하기 때문에 다른 작업을 할 수 없다. Lock 획득같은 Thread Safe하도록 부가적인 작업을 할 수 없기 때문에 사용해서는 안된다.
+
+- 주의할 점은 길이가 0이 아닌 배열은 가변이다. 따라서 public static final 배열 필드를 두거나 이 필드를 반환하는 접근자 메서드를 제공하면 안된다.
+
+
+
+### public static final 배열 필드
+
+final으로 선언해도 길이가 0인 배열 내부는 가변으로 보안 허점이 있다.
+
+```
+public static final Thing[] VALUES = {};
+```
+
+
+
+1. 해당 배열을 private으로 만들고 public 불변 리스트를 추가한다.
+
+```
+private static final Thing[] PRIVATE_VALUES = {...};
+public static final List<Thing> VALUES = Collections.unmodifiableList(Arrays.asList(PRIVATE_VALUES));
+```
+
+
+
+2. 두번째 방법은 배열을 private으로 만들고 복사본을 반환하는 public 메서드를 추가하는 방법이다.(방어적 복사)
+
+```
+private static final Thing[] PRIVATE_VALUES = {...};
+public static final Thing[] values() {
+	return PRIVATE_VALUES.clone();
+}
+```
+
+
+
+
+
+### 자바 9부터 도입된 모듈 시스템
+
+패키지가 클래스들의 묶음이듯, 모듈은 패키지들의 묶음이다. 모듈은 자신에 속하는 패키지 중 공개(export)할 것들을 (관례상 module-info.java 파일에)선언한다.
+
+ 
+
+protected 혹은 public 멤버라도 해당 패키지를 공개하지 않았다면 모듈 외부에서는 접근할 수 없다.
+
+모듈 시스템을 활용하면 클래스를 외부에 공개하지 않으면서도 같은 모듈을 이루는 패키지 사이에서는 자유롭게 공유할 수 있다.
+
+
+
+### 핵심 정리
+
+프로그램 요소의 접근성은 가능한 한 최소한으로 하라. 꼭 필요한 것만 골라 최소한의 pulbic API를 설계하자. 그 외에서 클래스, 인터페이스, 멤버가 의도치 않게 API로 공개되는 일이 없도록 해야한다. public 클래스는 상수용 public static final 필드 외에는 어떠한 public 필드도 가져서는 안된다. public static final 필드가 참조하는 객체가 불변인지 확인하라.
+
