@@ -87,7 +87,7 @@ for-each 문을 중첩하는 것으로 이렇게 간단히 해결 할 수 있다
          ```java
             public E remove(int index)
          ```
-         - [JDK레퍼런스 full code](http://hg.openjdk.java.net/jdk8/jdk8/jdk/file/tip/src/share/classes/java/util/ArrayList.java) -> remove 검색
+         - [JDK레퍼런스 full code](http://hg.openjdk.java.net/jdk8/jdk8/jdk/file/tip/src/share/classes/java/util/ArrayList.java)
           
         - 인자로 전달된 인덱스 위치의 아이템을 리스트에서 삭제되고, 그 객체는 리턴됩니다.
         - 예제
@@ -115,7 +115,7 @@ for-each 문을 중첩하는 것으로 이렇게 간단히 해결 할 수 있다
             public boolean removeIf(Predicate<? super E> filter)
          ```
             
-         - [JDK레퍼런스 full code] (http://hg.openjdk.java.net/jdk8/jdk8/jdk/file/tip/src/share/classes/java/util/ArrayList.java)  ->removeIf 검색
+         - [JDK레퍼런스 full code] (http://hg.openjdk.java.net/jdk8/jdk8/jdk/file/tip/src/share/classes/java/util/ArrayList.java)
                
        - 인자로 Predicate를 받는다. 즉, 람다 표현식으로 전달할 수 있으며, 리스트에서 아이템을 필터링하는 조건을 표현하고 있다.
        - 예제
