@@ -5,7 +5,7 @@
 ## 1. 점층적 생성자 패턴
 - 필수 매개변수만 받는 생성자 외에 선택 매개변수를 포함하는 생성자들을 점층적으로 늘려가는 방식
 
-ex)
+ex) 음식의 영양소 정보를 포함하는 클래스
 ```java
 public class Nutrient {
     private int carbohydrate; //필수
@@ -41,7 +41,8 @@ public class Nutrient {
 
 ## 2. 자바빈즈 패턴
 - 매개변수가 없는 생성자로 객체를 만든 후, setter 메소드를 호출하여 원하는 매개변수 값을 설정하는 방식
-ex) 
+
+ex) 음식의 영양소 정보를 포함하는 클래스
 ```java
 public class Nutrient2 {
     private int calories;
@@ -75,7 +76,8 @@ public class Rice {
 - 객체의 일관성이 무너질 수 있음.(★)
 생성자를 사용하는 경우에는 필수 매개변수가 지정되어있기 때문에 생성자에서 전달받은 매개변수들이 유효한 값인지만 확인하면 되지만,
 자바빈즈 방식의 경우 실수로 필수 매개변수를 setter 메소드로 셋팅하지 않는다면 객체의 일관성에 문제가 발생할 수 있음.
-ex) 
+
+ex) 자동차 객체
 ```java
 public class Car {
     private String model; //필수
