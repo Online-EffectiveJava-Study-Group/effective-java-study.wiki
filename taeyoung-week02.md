@@ -73,8 +73,8 @@ origin = null; //weak도 GC대상이 된다
 
 //부드러운참조
 Integer origin = Integer.valueOf(1);
-WeakReference<Integer> weak = new WeakReference(origin);
-origin = null; //weak도 GC대상이긴한데, 메모리 여유가있으면 유지될수도 있다
+SoftReference<Integer> soft = new SoftReference(origin);
+origin = null; //soft도 GC대상이긴한데, 메모리 여유가있으면 유지될수도 있다
 ```
 
 - **GC와 RC**, GC는 순환참조를 해결할 수 있는가? [iOS) 타 언어의 GC와 Swift ARC의 차이 – 유셩장 (sihyungyou.github.io)](https://sihyungyou.github.io/iOS-GC-vs-ARC/)
