@@ -116,7 +116,7 @@ public class myCar {
  2) 이후 빌더 객체 내부에 있는 선택 매개변수들은 setter 메서드를 호출하여 설정
  3) 마지막으로 매개변수가 없는 build 메서드를 호출하여 최종 객체를 얻음.
 ```java
-public class CarBuilderEx {
+public class Car {
     private String model; //필수
     private String body; //필수
     private String wheels; //필수
@@ -158,17 +158,17 @@ public class CarBuilderEx {
             return this;
         }
 
-        public CarBuilderEx build() {
-            return new CarBuilderEx(this);
+        public Car build() {
+            return new Car(this);
         }
     }
 }
 ```
 ```java
-public class myBuilderCar {
+public class myCar {
     public static void main(String args[]) {
-        CarBuilderEx myCar = (new CarBuilderEx.CarBuilder("528i", "steel", "Kumho")).setSheet("직물시트").build();
-        //1. CarBuilder 객체를 생성한 뒤, build 메소드로 메인 객체인 CarBuilderEx를 생성.
+        Car myCar = new Car.CarBuilder("528i", "steel", "Kumho").setSheet("직물시트").build();
+        //1. CarBuilder 객체를 생성한 뒤, build 메소드로 메인 객체인 Car를 생성.
     }
 }
 ```
