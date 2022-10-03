@@ -32,7 +32,7 @@
 - [안유진](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoojin-week03)
   - a
 - [박태영](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/taeyoung-week03)
-  - a
+  - 아이템 50. 적시에 방어적 복사본을 만들라
 - [장서윤](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/seoyoon-week03)
   - 아이템 17. 변경가능성을 최소화하라
 - [김유철](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoochul-week03)
