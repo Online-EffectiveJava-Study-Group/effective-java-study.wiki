@@ -36,6 +36,6 @@
 - [장서윤](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/seoyoon-week03)
   - 아이템 17. 변경가능성을 최소화하라
 - [김유철](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoochul-week03)
-  - a
+  - 아이템 87. 커스텀 직렬화 형태를 고려해보라
 - [강대혁](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/daehyeok-week03)
   - a
