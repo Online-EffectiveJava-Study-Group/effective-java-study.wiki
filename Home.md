@@ -27,3 +27,15 @@
   - 아이템 15. 클래스와 멤버의 접근 권한을 최소화하라
 - [김유철](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoochul-week02)
   - 아이템 79. 과도한 동기화는 피하라
+
+# 3주차
+- [안유진](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoojin-week03)
+  - 아이템
+- [박태영](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/taeyoung-week03)
+  - 아이템
+- [장서윤](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/seoyoon-week03)
+  - 아이템
+- [김유철](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoochul-week03)
+  - 아이템
+- [강대혁](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/daehyeok-week03)
+  - 아이템
