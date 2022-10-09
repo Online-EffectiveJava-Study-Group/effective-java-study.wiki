@@ -5,9 +5,19 @@
 ## 싱글턴을 만드는 방식
 ### 1. public static final 변수에 인스턴스 초기화
 
-해당 클래스의 객체는 public static final로 선언한 Elvis.INSTANCE 필드를 초기화할 때 딱 한 번 생성이 됨.
-이렇게 Elvis 클래스가 초기화될 때 만들어진 인스턴스가 전체 시스템에 하나뿐임이 보장.
+- private 생성자는 Elvis 인스턴스를 초기화할 때 단 한 번만 호출
+- 클라이언트 쪽에서 접근할 수 있는 생성자가 없으므로, 해당 인스턴스가 전체 시스템에서 단 하나임이 보증
 
+```java
+public class Elvis {
+    public static final Elvis INSTANCE = new Elvis();
+    private Elvis() {}
+
+    public void leaveTheBuilding() {
+
+    }
+}
+```
 장점
 
 1)해당 클래스가 싱글턴임이 api에서 명백히 드러남.
@@ -15,9 +25,45 @@
 
 2)코드가 간결함.
 
-한 가지 예외는 권한이 있는 클라이언트가 리플렉션 api를 사용하여 private 생성자를 호출하는 경우가 있음. 이와 같은 공격을 방지하기 위해 생성자를 수정하여 두 번째 객체가 생성되려 할 때 예외를 던지게 하면 됨.
+한 가지 예외는 권한이 있는 클라이언트가 리플렉션 api를 사용하여 private 생성자를 호출하는 경우가 있음.
+
+이와 같은 공격을 방지하기 위해 생성자를 수정하여 두 번째 객체가 생성되려 할 때 예외를 던지게 하면 됨.
 
 
 ### 2. 정적 펙토리 메서드를 public static 멤버로 제공
+```java
+public class Elvis {
+    private static final Elvis INSTANCE = new Elvis();
+    private Elvis() {}
+    
+    public static Elvis getinstance() {
+        return INSTANCE;
+    }
+}
+```
+- 인스턴스를 미리 생성해두고 정적 팩터리 메서드를 사용하여 인스턴스를 제공하는 방식.
+- getInstance() 메서드를 통해 항상 같은 객체를 반환.
+
+장점
+- 정적 팩터리 메서드를 사용하기 때문에 원한다면 싱글턴 방식이 아니게 변경할 수 있음.
+- 정적 팩터리를 제네릭 싱글턴 팩터리로 만들 수 있음.
+- 아래와 같이 정적 팩터리의 메서드 참조를 Supplier로 사용할 수 있음.
 
 ### 3. 원소가 하나인 열거 타입을 선언
+```java
+public enum Elvis {
+    INSTANCE;
+
+    public void leaveTheBuilding() {
+        System.out.println("Elvis leave the building");
+    }
+}
+```
+```
+public class Main {
+    public static void main(String[] args) {
+        Elvis elvis = Elvis.INSTANCE;
+        elvis.leaveTheBuilding();
+    }
+}
+```
