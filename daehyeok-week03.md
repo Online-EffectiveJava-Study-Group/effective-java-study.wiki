@@ -30,7 +30,21 @@ public class Elvis {
 #### Reflection API란?
 
 - 구체적인 클래스 타입을 알지 못해도 그 클래스의 정보(메서드, 타입, 변수 등등)에 접근할 수 있게 해주는 자바 API
- ex) Class carClass = Class.forName("Car");
+ ex)
+```java
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+
+public class Main {
+    public static void main(String[] args) throws NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException {
+        Elvis elvis = Elvis.getInstance();
+        Constructor<Elvis> constructor = (Constructor<Elvis>) elvis.getClass().getDeclaredConstructor();
+        constructor.setAccessible(true);
+        Elvis elvis2 = constructor.newInstance();
+        
+    }
+}
+```
 - 자바에서는 JVM이 실행되면 사용자가 작성한 자바 코드가 컴파일러를 거쳐 바이트 코드로 변환되어 static 영역에 저장된다.
   Reflection API는 이 정보를 활용하여, 클래스 이름만 알고 있다면 언제든 static 영역을 뒤져서 정보를 가져올 수 있음.
 
@@ -41,7 +55,7 @@ public class Elvis {
     private static final Elvis INSTANCE = new Elvis();
     private Elvis() {}
     
-    public static Elvis getinstance() {
+    public static Elvis getInstance() {
         return INSTANCE;
     }
 }
@@ -52,7 +66,7 @@ public class Elvis {
 장점
 - 정적 팩터리 메서드를 사용하기 때문에 원한다면 싱글턴 방식이 아니게 변경할 수 있음.
 - 정적 팩터리를 제네릭 싱글턴 팩터리로 만들 수 있음.
-- 아래와 같이 정적 팩터리의 메서드 참조를 Supplier로 사용할 수 있음.
+- 정적 팩터리의 메서드 참조를 Supplier로 사용할 수 있음.
 
 ### 3. 원소가 하나인 열거 타입을 선언
 ```java
