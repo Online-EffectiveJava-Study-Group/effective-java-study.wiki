@@ -51,4 +51,5 @@
 - [강대혁](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/daehyeok-week04)
   - a
 - [안유진](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoojin-week04)
-  - a
+  - 아이템 55. 옵셔널 반환은 신중히 하라
+
