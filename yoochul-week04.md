@@ -13,7 +13,7 @@
 
 ## 중첩 클래스 1: static member classes
 
-- [[Baeldung](https://www.baeldung.com/java-nested-classes#static-nested-classes)](https://www.baeldung.com/java-nested-classes#static-nested-classes) 
+- [Baeldung](https://www.baeldung.com/java-nested-classes#static-nested-classes)
   - 감싼 클래스의 instance가 아니라 그냥 class에 속한다 
   - 내부 구현에 모든 종류의 접근 제어자를 가질 수 있다
   - 감싼 클래스의 static 키워드가 붙은 멤버에만 액세스할 수 있다
