@@ -20,7 +20,7 @@
 - 책에 따르면,
   - 바깥 클래스의 private 멤버에도 접근할 수 있다는 점만 제외하고는 일반 클래스와 똑같다
   - 바깥 클래스와 함께 쓰일때 유용한 도우미 클래스로 쓰인다.
-    - [[아이템 34](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item34)](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item34) 예시, Calulator의 Operation enu 중첩 클래스
+    - [아이템 34](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item34) 예시, Calulator의 Operation enu 중첩 클래스
   - 개념상 중첩 클래스의 인스턴스가 **바깥 인스턴스와 독립적으로 존재할 수 있다면** static 멤버 클래스로 만들어야 한다. non-static 멤버 클래스는 바깥 인스턴스 없이는 생성할 수 없기 때문이다.
     - 궁금 
       - 위에서 "자신을 감싼 바깥 클래스에서만 쓰여야 하고, 아닐 경우 톱레벨 클래스로 정의하자."  라고 하였는데...
@@ -46,11 +46,11 @@ public static void main(String[] args) {
 
 ## 종류 2: non-static member classes
 
-- [[Baeldung](https://www.baeldung.com/java-nested-classes#non-static-nested-classes)](https://www.baeldung.com/java-nested-classes#non-static-nested-classes) 
+- [Baeldung](https://www.baeldung.com/java-nested-classes#non-static-nested-classes)
   - 감싼 클래스의 인스턴스 연결된다
   - 감싼 클래스의 모든 멤버들에 접근할 수 있다 (static non-static 상관 x)
   - 안에서 non-static 멤버만 가질 수 있다
-    - 근데, [[버전 16 부터는 가능한듯..](https://stackoverflow.com/questions/68521280/why-are-static-methods-allowed-inside-a-non-static-inner-class-in-java-16)](https://stackoverflow.com/questions/68521280/why-are-static-methods-allowed-inside-a-non-static-inner-class-in-java-16)
+    - 근데, [버전 16 부터는 가능한듯..](https://stackoverflow.com/questions/68521280/why-are-static-methods-allowed-inside-a-non-static-inner-class-in-java-16)
 
 ```java
 public class Outer {
@@ -356,4 +356,4 @@ public void doSth() {
 # 참고자료
 
 - https://www.baeldung.com/java-nested-classes
-- [[Java inner class and static nested class](https://stackoverflow.com/questions/70324/java-inner-class-and-static-nested-class)](https://stackoverflow.com/questions/70324/java-inner-class-and-static-nested-class)
+- [Java inner class and static nested class](https://stackoverflow.com/questions/70324/java-inner-class-and-static-nested-class)
