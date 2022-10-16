@@ -64,8 +64,35 @@ public class Elvis {
 
 장점
 - 정적 팩터리 메서드를 사용하기 때문에 원한다면 싱글턴 방식이 아니게 변경할 수 있음.
+```java
+public static Elvis getInstance() {
+    return new Elvis();
+}
+```
 - 정적 팩터리를 제네릭 싱글턴 팩터리로 만들 수 있음.
+```java
+ private static applySame<Object> IDENTITY = new applySame<Object>() { ... };
+ public static <T> applySame<T> identityFunction() {
+	return (applySame<T>) IDENTITY;
+ }
+```
 - 정적 팩터리의 메서드 참조를 Supplier로 사용할 수 있음.
+```java
+public class Main {
+    public static void main(String[] args) {
+        Supplier<Elvis> supplier = Elvis::getInstance;
+        Elvis elvis = supplier.get();
+
+        Elvis elvis1 = Elvis.getInstance();
+        System.out.println("supplier 이용 elvis : "+elvis);
+        System.out.println("static 함수 이용 : "+elvis1);
+    }
+}
+```
+- 이러한 장점들이 필요하지 않다면 public 필드 방식이 좋다.
+
+#### 두 방식의 단점
+
 
 ### 3. 원소가 하나인 열거 타입을 선언
 ```java
@@ -85,10 +112,17 @@ public class Main {
     }
 }
 ```
-enum의 특성
+#### enum의 특성
 1. 상수들만 모아놓은 클래스로 생성자, 메서드를 가질 수 있다.
 2. private한 생성자를 가진다.
 3. enum타입은 고정된 상수들의 집합으로써, 다른 패키지나 클래스에서 enum 타입에 접근해서 동적으로 어떤 값을 정해줄 수 없다.
+
+#### 장점
+- public 필드 방식과 비슷하지만, 더 간결하고 추가 노력 없이 직렬화할 수 있다.
+- 복잡한 직렬화 상황이나 리플렉션 공격에서도 제2의 인스턴스가 생기는 일을 막아준다.
+- 대부분 상황에서는 원소가 하나뿐인 열거 타입이 싱글턴을 만드는 가장 좋은 방법이다.
+- 단 만들려는 싱글턴이 Enum 외의 클래스를 상속해야 한다면 이 방법은 사용할 수 없다.
+
 
 ## Reflection API란?
 
