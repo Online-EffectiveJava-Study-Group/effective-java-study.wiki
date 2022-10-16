@@ -20,13 +20,25 @@ public class Elvis {
 ```
 장점
 
-1)해당 클래스가 싱글턴임이 api에서 명백히 드러남.
-- public static 필드가 final이므로 해당 필드가 절대로 다른 객체를 참조할 수 없음.
-
-2)코드가 간결함.
+1) 해당 클래스가 싱글턴임이 api에서 명백히 드러남.
+ >> public static 필드가 final이므로 해당 필드가 절대로 다른 객체를 참조할 수 없음
+2) 코드가 간결함.
 - 한 가지 예외는 권한이 있는 클라이언트가 리플렉션 api를 사용하여 private 생성자를 호출하는 경우가 있음.
 - 이와 같은 공격을 방지하기 위해 생성자를 수정하여 두 번째 객체가 생성되려 할 때 예외를 던지게 하면 됨.
+```java
+public class Elvis {
+    public static final Elvis INSTANCE = new Elvis();
+    private Elvis() {
+        if(INSTANCE! = null){
+            throw new IllegalStateException("this object should be singleton");
+        }
+    }
 
+    public void leaveTheBuilding() {
+
+    }
+}
+```
 #### Reflection API란?
 
 - 구체적인 클래스 타입을 알지 못해도 그 클래스의 정보(메서드, 타입, 변수 등등)에 접근할 수 있게 해주는 자바 API
