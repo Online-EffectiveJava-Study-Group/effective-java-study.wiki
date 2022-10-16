@@ -43,6 +43,49 @@ public class Elvis {
     }
 }
 ```
+
+### 2. 정적 펙토리 메서드를 public static 멤버로 제공
+```java
+public class Elvis {
+    private static final Elvis INSTANCE = new Elvis();
+    private Elvis() {}
+    
+    public static Elvis getInstance() {
+        return INSTANCE;
+    }
+}
+```
+- 인스턴스를 미리 생성해두고 정적 팩터리 메서드를 사용하여 인스턴스를 제공하는 방식.
+- getInstance() 메서드를 통해 항상 같은 객체를 반환.
+
+장점
+- 정적 팩터리 메서드를 사용하기 때문에 원한다면 싱글턴 방식이 아니게 변경할 수 있음.
+- 정적 팩터리를 제네릭 싱글턴 팩터리로 만들 수 있음.
+- 정적 팩터리의 메서드 참조를 Supplier로 사용할 수 있음.
+
+### 3. 원소가 하나인 열거 타입을 선언
+```java
+public enum Elvis {
+    INSTANCE;
+
+    public void leaveTheBuilding() {
+        System.out.println("Elvis leave the building");
+    }
+}
+```
+```
+public class Main {
+    public static void main(String[] args) {
+        Elvis elvis = Elvis.INSTANCE;
+        elvis.leaveTheBuilding();
+    }
+}
+```
+enum의 특성
+1. 상수들만 모아놓은 클래스로 생성자, 메서드를 가질 수 있다.
+2. private한 생성자를 가진다.
+3. enum타입은 고정된 상수들의 집합으로써, 다른 패키지나 클래스에서 enum 타입에 접근해서 동적으로 어떤 값을 정해줄 수 없다.
+
 #### Reflection API란?
 
 - 구체적인 클래스 타입을 알지 못해도 그 클래스의 정보(메서드, 타입, 변수 등등)에 접근할 수 있게 해주는 자바 API
@@ -146,46 +189,3 @@ public class Main2 {
 #### cf) JVM 구조
 - JVM의 클래스 로더에서  클래스 정보(클래스 명, 메서드, 변수 등) 를 메모리의 메서드 영역에 로드(클래스 로딩)하고 , 로딩이 완료된 클래스에 대하여 Class 객체를 생성 후 메모리의 힙 영역에 저장
 ![image](https://user-images.githubusercontent.com/30307032/196029830-3443ce5f-c7e8-45a7-839c-9c35aac05760.png)
-
-
-### 2. 정적 펙토리 메서드를 public static 멤버로 제공
-```java
-public class Elvis {
-    private static final Elvis INSTANCE = new Elvis();
-    private Elvis() {}
-    
-    public static Elvis getInstance() {
-        return INSTANCE;
-    }
-}
-```
-- 인스턴스를 미리 생성해두고 정적 팩터리 메서드를 사용하여 인스턴스를 제공하는 방식.
-- getInstance() 메서드를 통해 항상 같은 객체를 반환.
-
-장점
-- 정적 팩터리 메서드를 사용하기 때문에 원한다면 싱글턴 방식이 아니게 변경할 수 있음.
-- 정적 팩터리를 제네릭 싱글턴 팩터리로 만들 수 있음.
-- 정적 팩터리의 메서드 참조를 Supplier로 사용할 수 있음.
-
-### 3. 원소가 하나인 열거 타입을 선언
-```java
-public enum Elvis {
-    INSTANCE;
-
-    public void leaveTheBuilding() {
-        System.out.println("Elvis leave the building");
-    }
-}
-```
-```
-public class Main {
-    public static void main(String[] args) {
-        Elvis elvis = Elvis.INSTANCE;
-        elvis.leaveTheBuilding();
-    }
-}
-```
-enum의 특성
-1. 상수들만 모아놓은 클래스로 생성자, 메서드를 가질 수 있다.
-2. private한 생성자를 가진다.
-3. enum타입은 고정된 상수들의 집합으로써, 다른 패키지나 클래스에서 enum 타입에 접근해서 동적으로 어떤 값을 정해줄 수 없다.
