@@ -1,0 +1,92 @@
+# 아이템3. private 생성자나 열거 타입으로 싱글턴임을 보증하라
+
+- 싱글턴 : 인스턴스를 오직 하나만 생성할 수 있는 클래스로 생성자를 private으로 선언
+
+## 싱글턴을 만드는 방식
+### 1. public static final 변수에 인스턴스 초기화
+
+- private 생성자는 Elvis 인스턴스를 초기화할 때 단 한 번만 호출
+- 클라이언트 쪽에서 접근할 수 있는 생성자가 없으므로, 해당 인스턴스가 전체 시스템에서 단 하나임이 보증
+
+```java
+public class Elvis {
+    public static final Elvis INSTANCE = new Elvis();
+    private Elvis() {}
+
+    public void leaveTheBuilding() {
+
+    }
+}
+```
+장점
+
+1)해당 클래스가 싱글턴임이 api에서 명백히 드러남.
+- public static 필드가 final이므로 해당 필드가 절대로 다른 객체를 참조할 수 없음.
+
+2)코드가 간결함.
+- 한 가지 예외는 권한이 있는 클라이언트가 리플렉션 api를 사용하여 private 생성자를 호출하는 경우가 있음.
+- 이와 같은 공격을 방지하기 위해 생성자를 수정하여 두 번째 객체가 생성되려 할 때 예외를 던지게 하면 됨.
+
+#### Reflection API란?
+
+- 구체적인 클래스 타입을 알지 못해도 그 클래스의 정보(메서드, 타입, 변수 등등)에 접근할 수 있게 해주는 자바 API
+ ex)
+```java
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+
+public class Main {
+    public static void main(String[] args) throws NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException {
+        Elvis elvis = Elvis.getInstance();
+        Constructor<Elvis> constructor = (Constructor<Elvis>) elvis.getClass().getDeclaredConstructor();
+        constructor.setAccessible(true);
+        Elvis elvis2 = constructor.newInstance();
+        
+    }
+}
+```
+- 자바에서는 JVM이 실행되면 사용자가 작성한 자바 코드가 컴파일러를 거쳐 바이트 코드로 변환되어 static 영역에 저장된다.
+  Reflection API는 이 정보를 활용하여, 클래스 이름만 알고 있다면 언제든 static 영역을 뒤져서 정보를 가져올 수 있음.
+
+
+### 2. 정적 펙토리 메서드를 public static 멤버로 제공
+```java
+public class Elvis {
+    private static final Elvis INSTANCE = new Elvis();
+    private Elvis() {}
+    
+    public static Elvis getInstance() {
+        return INSTANCE;
+    }
+}
+```
+- 인스턴스를 미리 생성해두고 정적 팩터리 메서드를 사용하여 인스턴스를 제공하는 방식.
+- getInstance() 메서드를 통해 항상 같은 객체를 반환.
+
+장점
+- 정적 팩터리 메서드를 사용하기 때문에 원한다면 싱글턴 방식이 아니게 변경할 수 있음.
+- 정적 팩터리를 제네릭 싱글턴 팩터리로 만들 수 있음.
+- 정적 팩터리의 메서드 참조를 Supplier로 사용할 수 있음.
+
+### 3. 원소가 하나인 열거 타입을 선언
+```java
+public enum Elvis {
+    INSTANCE;
+
+    public void leaveTheBuilding() {
+        System.out.println("Elvis leave the building");
+    }
+}
+```
+```
+public class Main {
+    public static void main(String[] args) {
+        Elvis elvis = Elvis.INSTANCE;
+        elvis.leaveTheBuilding();
+    }
+}
+```
+enum의 특성
+1. 상수들만 모아놓은 클래스로 생성자, 메서드를 가질 수 있다.
+2. private한 생성자를 가진다.
+3. enum타입은 고정된 상수들의 집합으로써, 다른 패키지나 클래스에서 enum 타입에 접근해서 동적으로 어떤 값을 정해줄 수 없다.
