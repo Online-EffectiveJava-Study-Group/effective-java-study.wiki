@@ -43,9 +43,7 @@ public class Elvis {
 
 - 구체적인 클래스 타입을 알지 못해도 그 클래스의 정보(메서드, 타입, 변수 등등)에 접근할 수 있게 해주는 자바 API
 - 힙 영역에 로드된 Class 타입의 객체를 통해 클래스의 인스턴스를 생성할 수 있게 지원하고, 인스턴스의 필드와 메서드를 접근 제어자와 상관없이 사용할 수 있도록 지원
-#### cf) JVM 구조
-- JVM의 클래스 로더에서  클래스 정보(클래스 명, 메서드, 변수 등) 를 메모리의 메서드 영역에 로드(클래스 로딩)하고 , 로딩이 완료된 클래스에 대하여 Class 객체를 생성 후 메모리의 힙 영역에 저장
-![image](https://user-images.githubusercontent.com/30307032/196029830-3443ce5f-c7e8-45a7-839c-9c35aac05760.png)
+
 
 
 
@@ -56,15 +54,24 @@ import java.lang.reflect.InvocationTargetException;
 public class Main {
     public static void main(String[] args) throws NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException {
         Elvis elvis = Elvis.getInstance();
-        Constructor<Elvis> constructor = (Constructor<Elvis>) elvis.getClass().getDeclaredConstructor();
-        constructor.setAccessible(true);
-        Elvis elvis2 = constructor.newInstance();
         
+        Class<? extends Elvis> elvisClass = elvis.getClass(); //Class객체에 있는 Elvis 클래스 정보를 받아옴
+        Constructor<? extends Elvis> constructor = elvisClass.getDeclaredConstructor(); //Elvis 클래스 내 선언된 생성자 정보를 가져옴
+        
+        constructor.setAccessible(true); //private 생성자를 호출할 수 있도록 설정
+        Elvis elvis2 = constructor.newInstance(); //newInstance 메서드를 통해 객체 생성
+
+        System.out.println(elvis2.getAge());
     }
 }
 ```
 - 자바에서는 JVM이 실행되면 사용자가 작성한 자바 코드가 컴파일러를 거쳐 바이트 코드로 변환되어 static 영역에 저장된다.
   Reflection API는 이 정보를 활용하여, 클래스 이름만 알고 있다면 언제든 static 영역을 뒤져서 정보를 가져올 수 있음.
+
+
+#### cf) JVM 구조
+- JVM의 클래스 로더에서  클래스 정보(클래스 명, 메서드, 변수 등) 를 메모리의 메서드 영역에 로드(클래스 로딩)하고 , 로딩이 완료된 클래스에 대하여 Class 객체를 생성 후 메모리의 힙 영역에 저장
+![image](https://user-images.githubusercontent.com/30307032/196029830-3443ce5f-c7e8-45a7-839c-9c35aac05760.png)
 
 
 ### 2. 정적 펙토리 메서드를 public static 멤버로 제공
