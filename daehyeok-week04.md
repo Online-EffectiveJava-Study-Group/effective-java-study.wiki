@@ -54,9 +54,11 @@ import java.lang.reflect.InvocationTargetException;
 public class Main {
     public static void main(String[] args) throws NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException {
         Elvis elvis = Elvis.getInstance();
-        
-        Class<? extends Elvis> elvisClass = elvis.getClass(); //Class객체에 있는 Elvis 클래스 정보를 받아옴
-        Constructor<? extends Elvis> constructor = elvisClass.getDeclaredConstructor(); //Elvis 클래스 내 선언된 생성자 정보를 가져옴
+
+        //Class객체에 있는 Elvis 클래스 정보를 받아옴
+        Class<? extends Elvis> elvisClass = elvis.getClass();
+        //Elvis 클래스 내 선언된 생성자 정보를 가져옴
+        Constructor<? extends Elvis> constructor = elvisClass.getDeclaredConstructor();
         
         constructor.setAccessible(true); //private 생성자를 호출할 수 있도록 설정
         Elvis elvis2 = constructor.newInstance(); //newInstance 메서드를 통해 객체 생성
@@ -65,8 +67,8 @@ public class Main {
     }
 }
 ```
-- 자바에서는 JVM이 실행되면 사용자가 작성한 자바 코드가 컴파일러를 거쳐 바이트 코드로 변환되어 static 영역에 저장된다.
-  Reflection API는 이 정보를 활용하여, 클래스 이름만 알고 있다면 언제든 static 영역을 뒤져서 정보를 가져올 수 있음.
+
+  Reflection API를 활용하여, 클래스 이름만 알고 있다면 언제든 메모리를 참조하여 정보를 가져올 수 있음.
 
 
 #### cf) JVM 구조
