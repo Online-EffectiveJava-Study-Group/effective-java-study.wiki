@@ -10,13 +10,33 @@
 
 ```java
 public class Elvis {
-    public static final Elvis INSTANCE = new Elvis();
+    private static final Elvis INSTANCE = new Elvis();
+    private String name = "Elvis";
+    private int age = 25;
+
     private Elvis() {}
 
-    public void leaveTheBuilding() {
+    public String getName() {
+        return name;
+    }
 
+    public int getAge() {
+        return age;
+    }
+
+    private void setAge(int age) {
+        this.age = age;
+    }
+
+    private void setName(String name) {
+        this.name = name;
+    }
+
+    public static Elvis getInstance() {
+        return INSTANCE;
     }
 }
+
 ```
 ### 장점
 - 해당 클래스가 싱글턴임이 api에서 명백히 드러남. (public static 필드가 final이므로 해당 필드가 절대로 다른 객체를 참조할 수 없음)
@@ -46,7 +66,7 @@ public class Elvis {
 
 
 
-
+- private한 생성자를 호출하여 신규 인스턴스 생성
 ```java
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
@@ -68,6 +88,46 @@ public class Main {
 }
 ```
 
+- private 필드 호출
+```java
+public class Main2 {
+    public static void main(String[] args) throws NoSuchFieldException, IllegalAccessException {
+        Elvis elvis = Elvis.getInstance();
+        Class<? extends Elvis> elvisClass = elvis.getClass();
+
+        // 1. private 필드에 접근하여 값 변경
+        Field elvisName = elvisClass.getDeclaredField("name");
+
+        elvisName.setAccessible(true);
+
+        System.out.println(elvisName.get(elvis)); //출력값 : elvis
+
+        elvisName.set(elvis, "DAEHYUK");
+        System.out.println(elvis.getName()); //출력값 : DAEHYUK
+
+        // 2. private 메소드 실행
+          
+    }
+}
+```
+
+- private method 호출
+```java
+public class Main2 {
+    public static void main(String[] args) throws NoSuchMethodException, InvocationTargetException, IllegalAccessException {
+        Elvis elvis = Elvis.getInstance();
+        Class<? extends Elvis> elvisClass = elvis.getClass();
+
+        Method setElvisAge = elvisClass.getDeclaredMethod("setAge", int.class);
+
+        setElvisAge.setAccessible(true);
+        setElvisAge.invoke(elvis, 30);
+
+        System.out.println(elvis.getAge());
+    }
+}
+
+```
   Reflection API를 활용하여, 클래스 이름만 알고 있다면 언제든 메모리를 참조하여 정보를 가져올 수 있음.
 
 
