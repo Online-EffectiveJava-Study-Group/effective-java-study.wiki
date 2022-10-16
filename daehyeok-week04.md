@@ -21,6 +21,10 @@ public class Elvis {
 ```
 - 생성자는 Elvis클래스의 INSTANCE 필드를 초기화할 때 단 한 번만 호출
 - 클라이언트 쪽에서 접근할 수 있는 생성자가 없으므로, 해당 인스턴스가 전체 시스템에서 단 하나임이 보증
+```java
+Elvis elvis1 = Elvis.INSTANCE;
+Elvis elvis2 = Elvis.INSTANCE;
+```
 
  #### 장점
 - 해당 클래스가 싱글턴임이 api에서 명백히 드러남. (public static 필드가 final이므로 해당 필드가 절대로 다른 객체를 참조할 수 없음)
