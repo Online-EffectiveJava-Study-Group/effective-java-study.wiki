@@ -5,39 +5,19 @@
 ## 싱글턴을 만드는 방식
 ### 1. public static final 변수에 인스턴스 초기화
 
-- private 생성자는 Elvis 인스턴스를 초기화할 때 단 한 번만 호출
-- 클라이언트 쪽에서 접근할 수 있는 생성자가 없으므로, 해당 인스턴스가 전체 시스템에서 단 하나임이 보증
-
 ```java
 public class Elvis {
-    private static final Elvis INSTANCE = new Elvis();
-    private String name = "Elvis";
-    private int age = 25;
-
+    public static final Elvis INSTANCE = new Elvis();
     private Elvis() {}
 
-    public String getName() {
-        return name;
-    }
+    public void leaveTheBuilding() {
 
-    public int getAge() {
-        return age;
-    }
-
-    private void setAge(int age) {
-        this.age = age;
-    }
-
-    private void setName(String name) {
-        this.name = name;
-    }
-
-    public static Elvis getInstance() {
-        return INSTANCE;
     }
 }
-
 ```
+- 생성자는 Elvis클래스의 INSTANCE 필드를 초기화할 때 단 한 번만 호출
+- 클라이언트 쪽에서 접근할 수 있는 생성자가 없으므로, 해당 인스턴스가 전체 시스템에서 단 하나임이 보증
+
 ### 장점
 - 해당 클래스가 싱글턴임이 api에서 명백히 드러남. (public static 필드가 final이므로 해당 필드가 절대로 다른 객체를 참조할 수 없음)
 - 코드가 간결함.
@@ -65,7 +45,35 @@ public class Elvis {
 - 힙 영역에 로드된 Class 타입의 객체를 통해 클래스의 인스턴스를 생성할 수 있게 지원하고, 인스턴스의 필드와 메서드를 접근 제어자와 상관없이 사용할 수 있도록 지원
 
 
-#### Reflection API 예시
+#### EX) Reflection API
+
+```java
+public class Elvis {
+    public static final Elvis INSTANCE = new Elvis();
+    private String name = "Elvis";
+    private int age = 25;
+
+    private Elvis() {}
+
+    public String getName() {
+        return name;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    private void setAge(int age) {
+        this.age = age;
+    }
+
+    private void setName(String name) {
+        this.name = name;
+    }
+}
+
+```
+
 - private한 생성자를 호출하여 신규 인스턴스 생성
 ```java
 import java.lang.reflect.Constructor;
@@ -73,7 +81,7 @@ import java.lang.reflect.InvocationTargetException;
 
 public class Main {
     public static void main(String[] args) throws NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException {
-        Elvis elvis = Elvis.getInstance();
+        Elvis elvis = Elvis.INSTANCE;
 
         //Class객체에 있는 Elvis 클래스 정보를 받아옴
         Class<? extends Elvis> elvisClass = elvis.getClass();
@@ -92,7 +100,7 @@ public class Main {
 ```java
 public class Main2 {
     public static void main(String[] args) throws NoSuchFieldException, IllegalAccessException {
-        Elvis elvis = Elvis.getInstance();
+        Elvis elvis = Elvis.INSTANCE;
         Class<? extends Elvis> elvisClass = elvis.getClass();
 
         // 1. private 필드에 접근하여 값 변경
@@ -115,7 +123,7 @@ public class Main2 {
 ```java
 public class Main2 {
     public static void main(String[] args) throws NoSuchMethodException, InvocationTargetException, IllegalAccessException {
-        Elvis elvis = Elvis.getInstance();
+        Elvis elvis = Elvis.INSTANCE;
         Class<? extends Elvis> elvisClass = elvis.getClass();
 
         Method setElvisAge = elvisClass.getDeclaredMethod("setAge", int.class);
