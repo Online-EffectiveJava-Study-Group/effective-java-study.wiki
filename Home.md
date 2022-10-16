@@ -38,7 +38,7 @@
 - [김유철](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoochul-week03)
   - 아이템 87. 커스텀 직렬화 형태를 고려해보라
 - [강대혁](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/daehyeok-week03)
-  - 아이템 3. private 생성자나 열거 타입으로 싱글턴임을 보증하라.
+  - x
 
 
 # 4주차
@@ -49,7 +49,7 @@
 - [김유철](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoochul-week04)
   - 아이템 24. 멤버 클래스는 되도록 static으로 만들라
 - [강대혁](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/daehyeok-week04)
-  - a
+  - 아이템 3. private 생성자나 열거 타입으로 싱글턴임을 보증하라.
 - [안유진](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoojin-week04)
   - 아이템 55. 옵셔널 반환은 신중히 하라
 
