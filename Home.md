@@ -30,7 +30,7 @@
 
 # 3주차
 - [안유진](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoojin-week03)
-  -  아이템 59. 라이브러리를 익히고 사용하라
+  - 아이템 59. 라이브러리를 익히고 사용하라
 - [박태영](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/taeyoung-week03)
   - 아이템 50. 적시에 방어적 복사본을 만들라
 - [장서윤](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/seoyoon-week03)
@@ -53,3 +53,14 @@
 - [안유진](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoojin-week04)
   - 아이템 55. 옵셔널 반환은 신중히 하라
 
+# 5주차
+- [장서윤](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/seoyoon-week05)
+  - a
+- [김유철](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoochul-week05)
+  - a
+- [강대혁](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/daehyeok-week05)
+  - a
+- [안유진](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoojin-week05)
+  - 아이템 59. 라이브러리를 익히고 사용하라
+- [박태영](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/taeyoung-week05)
+  - a
