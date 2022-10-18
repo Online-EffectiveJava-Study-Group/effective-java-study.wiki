@@ -61,6 +61,6 @@
 - [강대혁](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/daehyeok-week05)
   - a
 - [안유진](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoojin-week05)
-  - 아이템 55. 옵셔널 반환은 신중히 하라
+  - 아이템 30. 이왕이면 제네릭 메서드로 만들라
 - [박태영](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/taeyoung-week05)
   - a
