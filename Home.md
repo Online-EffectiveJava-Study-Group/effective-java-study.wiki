@@ -61,6 +61,6 @@
 - [강대혁](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/daehyeok-week05)
   - a
 - [안유진](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoojin-week05)
-  - 아이템 59. 라이브러리를 익히고 사용하라
+  - 아이템 55. 옵셔널 반환은 신중히 하라
 - [박태영](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/taeyoung-week05)
   - a
