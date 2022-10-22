@@ -55,7 +55,7 @@
 
 # 5주차
 - [장서윤](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/seoyoon-week05)
-  - a
+  - 아이템 21. 인터페이스는 구현하는 쪽을 생각해 설계하라
 - [김유철](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoochul-week05)
   - 아이템 45. 스트림은 주의해서 사용하라 
 - [강대혁](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/daehyeok-week05)
