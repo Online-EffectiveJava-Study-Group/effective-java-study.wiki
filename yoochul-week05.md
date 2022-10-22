@@ -4,7 +4,7 @@
 
 - 추가 참고 자료	
 
-  - [[블로그 1](https://futurecreator.github.io/2018/08/26/java-8-streams/)](https://futurecreator.github.io/2018/08/26/java-8-streams/) - 기본
+  - [블로그 1](https://futurecreator.github.io/2018/08/26/java-8-streams/) - 기본
 
     - 스트림은 '데이터의 흐름’
 
@@ -21,7 +21,7 @@
       - Terminal operation (종단 연산)
         - Calculating / Reduction / Collecting / Matching / Iterating
 
-    - [[스트림 소비는 한번만 가능](https://www.baeldung.com/java-stream-operated-upon-or-closed-exception)](https://www.baeldung.com/java-stream-operated-upon-or-closed-exception) 
+    - [스트림 소비는 한번만 가능](https://www.baeldung.com/java-stream-operated-upon-or-closed-exception)
 
       - ```java
         Stream<String> wordsConnectionWithDuplication = words.stream().flatMap((String line) -> Arrays.stream(line.split("")));
@@ -38,7 +38,7 @@
 
       - 
 
-  - [[블로그 2](https://futurecreator.github.io/2018/08/26/java-8-streams-advanced/)](https://futurecreator.github.io/2018/08/26/java-8-streams-advanced/)  - 고급 
+  - [블로그 2](https://futurecreator.github.io/2018/08/26/java-8-streams-advanced/) - 고급 
 
 ## 스트림 예제
 
