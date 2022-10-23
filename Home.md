@@ -67,7 +67,7 @@
 
 # 5주차
 - [김유철](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoochul-week06)
-  - ㅁ
+  - 아이템 48. 스트림 병렬화는 주의해서 적용하라
 - [강대혁](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/daehyeok-week06)
   - ㅁ
 - [박태영](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/taeyoung-week06)
