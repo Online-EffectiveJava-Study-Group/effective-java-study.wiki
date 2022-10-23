@@ -59,7 +59,7 @@
 - [김유철](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoochul-week05)
   - 아이템 45. 스트림은 주의해서 사용하라 
 - [강대혁](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/daehyeok-week05)
-  - a
+  - 아이템 61. 박싱된 기본 타입보다는 기본 타입을 사용하라
 - [안유진](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoojin-week05)
   - 아이템 30. 이왕이면 제네릭 메서드로 만들라
 - [박태영](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/taeyoung-week05)
