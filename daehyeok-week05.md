@@ -87,7 +87,7 @@ public static void main(String[] args) {
     System.out.println(sum);
 }
 ```
-위 코드는 sum을 Long으로 선언하였기 때문에 엄청난 성능상 안좋은 코드이다.
+위 코드는 sum을 Long으로 선언하였기 때문에 성능상 좋지않은 코드이다.
 sum += i;를 수행하는 과정에서 sum이 long타입으로 언박싱되고 sum + i 연산이 이루어진다음 Long타입으로 오토박싱되기 때문이다.
 
 
