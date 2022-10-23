@@ -4,7 +4,7 @@
 
 ## 추가 참고 자료	
 
-  - [블로그 1](https://futurecreator.github.io/2018/08/26/java-8-streams/)] - 기본
+  - [블로그 1](https://futurecreator.github.io/2018/08/26/java-8-streams/) - 기본
 
     - 스트림은 '데이터의 흐름’
 
@@ -21,7 +21,7 @@
       - Terminal operation (종단 연산)
         - Calculating / Reduction / Collecting / Matching / Iterating
 
-    - [스트림 소비는 한번만 가능](https://www.baeldung.com/java-stream-operated-upon-or-closed-exception)]
+    - [스트림 소비는 한번만 가능](https://www.baeldung.com/java-stream-operated-upon-or-closed-exception)
 
       - ```java
         Stream<String> wordsConnectionWithDuplication = words.stream().flatMap((String line) -> Arrays.stream(line.split("")));
@@ -38,7 +38,7 @@
 
       - 
 
-  - [블로그 2](https://futurecreator.github.io/2018/08/26/java-8-streams-advanced/)] - 고급 
+  - [블로그 2](https://futurecreator.github.io/2018/08/26/java-8-streams-advanced/) - 고급 
 
 ## 스트림 예제
 
@@ -171,14 +171,14 @@ public class Dish {
 ## 책으로 돌아와서
 
 * 스트림 API는 병렬과 순차적인 벌크연산을 수행하기 위해 자바 8에 도입이 되었다.
-  * [병렬 예시](https://mkyong.com/java8/java-8-parallel-streams-examples/)]
+  * [병렬 예시](https://mkyong.com/java8/java-8-parallel-streams-examples/)
 * 주요한 두가지의 추상화 개념 
   1\. 데이타 원소(elements)들의 유한과 **무한 시퀀스**을 표현하는 스트림
   2\. 이러한 원소들의 **multistage** 계산을 표현하기 위한 스트림 **파이프라인**
 * 스트림의 원소들은 어디에서든 올수 있는데 대표적으로 Collection, Array, File, RegEx (matcher), 난수 생성기, 혹은 다른 스트림이 있다.
   * 예제
     * Array: `Arrays.stream(new int[]{1,2,3});` 
-    * [File](https://reflectoring.io/processing-files-using-java-8-streams/#building-streams-from-files)]
+    * [File](https://reflectoring.io/processing-files-using-java-8-streams/#building-streams-from-files)
 * 파이프라인을 병렬로 실행하려면, 파이프라인을 구성하는 스트림 중 하나에서 parallel 메서드를 호출해주기만 하면 된다. (다만, 효과를 볼 수 있는 상황은 많지 않은데, [아이템 48](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item48-49)]을 참고하자.)
 * 스트림 안의 데이터 원소들은 객체 참조나 기본 타입 값이다. (기본타입 - int, long, double)
 * Lazy evaluation 
@@ -288,7 +288,7 @@ public class Anagrams {
 #### 반복문을 선택해야 될때
 
 * 코드 블록에서는 범위 안의 지역변수를 읽고 수정할 수 있지만 람다에서는 **`final`** 이거나 사실상 **`final`**인 변수만 읽을 수 있고, 지역변수를 수정하는 건 불가능하다.
-  * [블로그](https://bcp0109.tistory.com/319)]
+  * [블로그](https://bcp0109.tistory.com/319)
 * 코드 블록에서는 **`return`** 문을 사용해 메서드를 빠져나가거나, **`break`**나 **`continue`**문으로 블록 바깥의 반복문을 종료하거나 반복을 건너뛸수 있다. 또한, 메서드 선언에 명시된 검사 예외를 던질 수 있다.
 
 #### 스트림을 선택해야 될때&#x20;
@@ -302,7 +302,7 @@ public class Anagrams {
 
 중첩 람다(suit, rank)가 들어가 더 이해하기 어렵지만, 스트림으로 하는 경우가 더 낫다는 사람도 있을 것이다. 하지만 명확한것은 반복문으로 할때 **유지보수의 가능성**이 더 올라간다. (한가지 이유는, 람다를 모르는 경우 이해하기 힘들 수 있기에)
 
-- [스트림의 디버깅은 힘들 수 있다](https://app.gitbook.com/s/-M7KQQ2ZLP5HVNbeQNZi/book_study/modern-java-in-action/09#9.4-debugging)]
+- [스트림의 디버깅은 힘들 수 있다](https://app.gitbook.com/s/-M7KQQ2ZLP5HVNbeQNZi/book_study/modern-java-in-action/09#9.4-debugging)
 
 ```java
 private static List<Card> newDeck() {
