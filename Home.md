@@ -64,3 +64,13 @@
   - 아이템 30. 이왕이면 제네릭 메서드로 만들라
 - [박태영](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/taeyoung-week05)
   - 아이템 34. int 상수 대신 열거 타입을 사용하라
+
+# 5주차
+- [김유철](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoochul-week06)
+  - ㅁ
+- [강대혁](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/daehyeok-week06)
+  - ㅁ
+- [박태영](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/taeyoung-week06)
+  - ㅁ
+- [장서윤](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/seoyoon-week06)
+  - ㅁ
