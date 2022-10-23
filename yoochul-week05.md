@@ -4,7 +4,7 @@
 
 ## 추가 참고 자료	
 
-  - [블로그 1](https://futurecreator.github.io/2018/08/26/java-8-streams/) - 기본
+  - [[블로그 1](https://futurecreator.github.io/2018/08/26/java-8-streams/)](https://futurecreator.github.io/2018/08/26/java-8-streams/) - 기본
 
     - 스트림은 '데이터의 흐름’
 
@@ -21,7 +21,7 @@
       - Terminal operation (종단 연산)
         - Calculating / Reduction / Collecting / Matching / Iterating
 
-    - [스트림 소비는 한번만 가능](https://www.baeldung.com/java-stream-operated-upon-or-closed-exception)
+    - [[스트림 소비는 한번만 가능](https://www.baeldung.com/java-stream-operated-upon-or-closed-exception)](https://www.baeldung.com/java-stream-operated-upon-or-closed-exception)
 
       - ```java
         Stream<String> wordsConnectionWithDuplication = words.stream().flatMap((String line) -> Arrays.stream(line.split("")));
@@ -38,76 +38,77 @@
 
       - 
 
-  - [블로그 2](https://futurecreator.github.io/2018/08/26/java-8-streams-advanced/) - 고급 
+  - [[블로그 2](https://futurecreator.github.io/2018/08/26/java-8-streams-advanced/)](https://futurecreator.github.io/2018/08/26/java-8-streams-advanced/) - 고급 
 
 ## 스트림 예제
 
+1 칼로리순으로 정렬
+2 칼로리순으로 정렬 + 5개만
+3 칼로리순으로 정렬 + 5개만 + 채식주의자를 위한 음식만 + 500 칼로리 보다 낮은 음식
+4 이름들만을 뽑아내어 리스트 만들기
+5 모든 메뉴가 1000 칼로리를 넘지 않음을 확인
+6 모든 칼로리의 합
+7 채식주의자 메뉴가 하나라도 있으면 true
+8 칼로리 중 최대값, 값이 없을 경우 대비하기
+
 ```java
-// 칼로리 적은순: season fruit, rice, chicken, prawns, , ,
-
 public static void main(String[] args) {
-    // 칼로리순으로 정렬
-    menu.stream()
-        .sorted((d1, d2)->d1.getCalories() - d2.getCalories())
-        .forEach(System.out::println);
+  // 1 칼로리순으로 정렬
+  menu.stream()
+    .sorted((d1, d2)->d1.getCalories() - d2.getCalories())
+    .forEach(System.out::println);
 
-    // 칼로리순으로 정렬 + 5개만
-    menu.stream()
-        .sorted((d1, d2)->d1.getCalories() - d2.getCalories())
-        .limit(5)
-        .forEach(System.out::println);
+  // 2 칼로리순으로 정렬 + 5개만
+  menu.stream()
+    .sorted((d1, d2)->d1.getCalories() - d2.getCalories())
+    .limit(5)
+    .forEach(System.out::println);
 
-    // 칼로리순으로 정렬 + 5개만 + 채식주의자를 위한 음식만
-    menu.stream()
-        .sorted((d1, d2)->d1.getCalories() - d2.getCalories())
-        .limit(5)
-        .filter(Dish::isVegetarian)
-        .forEach(System.out::println);
+  // 3 칼로리순으로 정렬 + 5개만 + 채식주의자를 위한 음식만 + 500 칼로리 보다 낮은 음식
+  menu.stream()
+    .sorted((d1, d2)->d1.getCalories() - d2.getCalories())
+    .limit(5)
+    .filter(Dish::isVegetarian)
+    .filter(dish -> dish.getCalories() < 500)
+    .forEach(System.out::println);
 
-    // 320 칼로리 보다 낮은 음식
-    menu.stream().filter(dish -> dish.getCalories() < 320).forEach(System.out::println);
+  // 4 이름들만을 뽑아내어 리스트 만들기
+  List<String> menuNames = menu.stream().map(dish -> dish.getName()).collect(Collectors.toList());
+  System.out.println(menuNames);
 
-    // 이름들만을 뽑아내어 리스트 만들기
-    List<String> menuNames = menu.stream().map(dish -> dish.getName()).collect(Collectors.toList());
-    System.out.println(menuNames);
+  // 5 모든 메뉴가 1000 칼로리를 넘지 않음을 확인
+  boolean allDishIsLessThan1000Calrories = menu.stream().noneMatch(dish -> dish.getCalories() > 1000);
+  System.out.println(allDishIsLessThan1000Calrories);
 
-    // 모든 메뉴가 1000 칼로리를 넘지 않음을 확인
-    boolean allDishIsLessThan1000Calrories = menu.stream().noneMatch(dish -> dish.getCalories() > 1000);
-    System.out.println(allDishIsLessThan1000Calrories);
+  // 6 모든 칼로리의 합
+  Integer sumOfCalroies = menu.stream().map(dish -> dish.getCalories()).reduce(0, Integer::sum);
+  System.out.println(sumOfCalroies);
+  Integer sumOfCalroies2 = menu.stream().mapToInt(dish -> dish.getCalories()).sum();
+  System.out.println(sumOfCalroies2);
 
-    // 모든 칼로리의 합
-    Integer sumOfCalroies = menu.stream().map(dish -> dish.getCalories()).reduce(0, Integer::sum);
-    System.out.println(sumOfCalroies);
-    Integer sumOfCalroies2 = menu.stream().mapToInt(dish -> dish.getCalories()).sum();
-    System.out.println(sumOfCalroies2);
+  // 7 채식주의자 메뉴가 하나라도 있으면 true
+  menu.stream().anyMatch(Dish::isVegetarian);
 
-    // 100까지 3의 배수 세기
-    IntStream.rangeClosed(1, 100).filter(n -> n % 3 == 0).count();
+  // 8 menu의 칼로리들 중에 최대값을 출력하시오. 값이 없을 경우 대비하시오.
+  menu.stream()
+    .mapToInt(Dish::getCalories)
+    .max().ifPresent(System.out::println);
 
-    // 채식주의자 메뉴가 하나라도 있으면 true
-    menu.stream().anyMatch(Dish::isVegetarian);
+  // 기타 예제 ------------------------------------
 
-    // menu의 칼로리들 중에 최대값을 출력하시오. 값이 없을 경우 대비하시오.
-    menu.stream()
-        .mapToInt(Dish::getCalories)
-        .max().ifPresent(System.out::println);
-    
-    
-    // 중간 연산 iterating 
-    Stream.iterate(30, n -> n + 2).limit(5); 
+  // 중간 연산 iterating 
+  Stream.iterate(30, n -> n + 2).limit(5); 
 
-    // ----------------------------------------------------
+  // 100까지 3의 배수 세기
+  IntStream.rangeClosed(1, 100).filter(n -> n % 3 == 0).count();
 
-    //        // 각 단어의 길이를 뽑아내어, 리스트로 만들기
-    //        List<String> words = Arrays.asList("One", "Two", "Three", "Four", "Five", "Six");
-    //        List<Integer> wordsLength = words.stream().map(word->word.length()).collect(Collectors.toList());
-    //        System.out.println(wordsLength);
-
-    //        // 모든 단어의 알파벳 중복없이 가져오기
-    //        Stream<String> wordsConnectionWithDuplication = words.stream().flatMap((String line) -> Arrays.stream(line.split("")));
-    //        //wordsConnectionWithDuplication.forEach(System.out::println);
-    //        Stream<String> wordsConnectionWithoutDuplication = wordsConnectionWithDuplication.distinct();
-    //        wordsConnectionWithoutDuplication.forEach(System.out::println);
+  
+  // 모든 단어의 알파벳 중복없이 가져오기
+  List<String> words = Arrays.asList("One", "Two", "Three", "Four", "Five", "Six");
+  Stream<String> wordsConnectionWithDuplication = words.stream().flatMap((String line) -> Arrays.stream(line.split("")));
+  wordsConnectionWithDuplication.forEach(System.out::println);
+  Stream<String> wordsConnectionWithoutDuplication = wordsConnectionWithDuplication.distinct();
+  wordsConnectionWithoutDuplication.forEach(System.out::println);
 }
 ```
 
@@ -167,23 +168,27 @@ public class Dish {
 }
 ```
 
-
-
 ## 책으로 돌아와서
 
 * 스트림 API는 병렬과 순차적인 벌크연산을 수행하기 위해 자바 8에 도입이 되었다.
+  * [[병렬 예시](https://mkyong.com/java8/java-8-parallel-streams-examples/)](https://mkyong.com/java8/java-8-parallel-streams-examples/)
 * 주요한 두가지의 추상화 개념 
-  1\. 데이타 원소(elements)들의 유한과 무한 시퀀스을 표현하는 스트림
-  2\. 이러한 원소들의 multistage 계산을 표현하기 위한 스트림 파이프라인
-* 스트림의 원소들은 어디에서든 올수 있는데 대표적으로 컬렉션, 배열, 파일, 정규표현식 패턴 매처(matcher), 난수 생성기, 혹은 다른 스트림이 있다.
-* 파이프라인을 병렬로 실행하려면, 파이프라인을 구성하는 스트림 중 하나에서 parallel 메서드를 호출해주기만 하면 된다. 다만, 효과를 볼 수 있는 상황은 많지 않은데, 아이템 48을 참고하자.
+  1\. 데이타 원소(elements)들의 유한과 **무한 시퀀스**을 표현하는 스트림
+  2\. 이러한 원소들의 **multistage** 계산을 표현하기 위한 스트림 **파이프라인**
+* 스트림의 원소들은 어디에서든 올수 있는데 대표적으로 Collection, Array, File, RegEx (matcher), 난수 생성기, 혹은 다른 스트림이 있다.
+  * 예제
+    * Array: `Arrays.stream(new int[]{1,2,3});` 
+    * [[File](https://reflectoring.io/processing-files-using-java-8-streams/#building-streams-from-files)](https://reflectoring.io/processing-files-using-java-8-streams/#building-streams-from-files)
+* 파이프라인을 병렬로 실행하려면, 파이프라인을 구성하는 스트림 중 하나에서 parallel 메서드를 호출해주기만 하면 된다. (다만, 효과를 볼 수 있는 상황은 많지 않은데, [[아이템 48](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item48-49)](https://github.com/GANGNAM-EFFECTIVEJAVA/EFFECTIVEJAVA/wiki/item48-49)을 참고하자.)
 * 스트림 안의 데이터 원소들은 객체 참조나 기본 타입 값이다. (기본타입 - int, long, double)
 * Lazy evaluation 
   * 종단 연산이 호출 없으면 아무일 하지 않음 
 * 주의할것
-  * 스트림을 쓰면 짧고 깔끔해질 수 있지만, 때때로 읽기 어렵고 유지보수도 힘들어진다. 
-  * 기존 코드를 스트림으로 리팩토링하여보고, 더 이쁠때만 사용하자
-  * 스트림을 반환하는 메서드는 복수형를 쓰자, 예, primes()
+  * 언제사용? 
+    * 스트림을 쓰면 짧고 깔끔해질 수 있지만, 때때로 읽기 어렵고 유지보수도 힘들어진다. 
+    * 기존 코드를 스트림으로 리팩토링하여보고, 더 이쁠때만 사용하자
+  * 네이밍
+    * 스트림을 반환하는 메서드는 복수형를 쓰자, 예, primes()
 
 ### 스트림 없는 아나그램 예제
 
@@ -283,23 +288,21 @@ public class Anagrams {
 #### 반복문을 선택해야 될때
 
 * 코드 블록에서는 범위 안의 지역변수를 읽고 수정할 수 있지만 람다에서는 **`final`** 이거나 사실상 **`final`**인 변수만 읽을 수 있고, 지역변수를 수정하는 건 불가능하다.
+  * [[블로그](https://bcp0109.tistory.com/319)](https://bcp0109.tistory.com/319)
 * 코드 블록에서는 **`return`** 문을 사용해 메서드를 빠져나가거나, **`break`**나 **`continue`**문으로 블록 바깥의 반복문을 종료하거나 반복을 건너뛸수 있다. 또한, 메서드 선언에 명시된 검사 예외를 던질 수 있다.
-* 위 두개 이외에도 계산 로직 이상의 일들을 수행해야 할 때 고려해 볼 수 있다.
 
 #### 스트림을 선택해야 될때&#x20;
 
-* 원소들의 시퀀스를 일관되게 변환 할 때
-* 원소들의 시퀀스를 필터링 할 때
-* 원소들의 시퀀스를 하나의 연산을 사용해 결합할 때 (더하기, 연결하기, 최솟값 구하기 등)
-* 원소들의 시퀀스를 통된 속성을 기준으로 컬렉션에 모을 때
-* 원소들의 시퀀스에서 특정 조건을 만족하는 원소를 찾을 때&#x20;
-  * 필터링 예시들기
-
-
+* 원소들의 시퀀스를 **일관되게 변환** 할 때
+* 원소들의 시퀀스를 **필터링** 할 때
+* 원소들의 시퀀스를 **공통된 속성을 기준으로 컬렉션**으로 만들때
+* 원소들의 시퀀스에서 **특정 조건을 만족**하는 원소를 찾을 때
 
 ### 반복문이 적절한 경우
 
-중첩 람다(suit, rank)가 들어가 더 이해하기 어렵지만, 스트림으로 하는 경우가 더 낫다는 사람도 있을 것이다. 하지만 명확한것은 반복문으로 할때 유지보수의 가능성이 더 올라간다. (람다를 모르는 경우 이해하기 힘들 수 있기에)
+중첩 람다(suit, rank)가 들어가 더 이해하기 어렵지만, 스트림으로 하는 경우가 더 낫다는 사람도 있을 것이다. 하지만 명확한것은 반복문으로 할때 **유지보수의 가능성**이 더 올라간다. (한가지 이유는, 람다를 모르는 경우 이해하기 힘들 수 있기에)
+
+- [[스트림의 디버깅은 힘들 수 있다](https://app.gitbook.com/s/-M7KQQ2ZLP5HVNbeQNZi/book_study/modern-java-in-action/09#9.4-debugging)](https://app.gitbook.com/s/-M7KQQ2ZLP5HVNbeQNZi/book_study/modern-java-in-action/09#9.4-debugging)
 
 ```java
 private static List<Card> newDeck() {
@@ -313,11 +316,19 @@ private static List<Card> newDeck() {
 private static List<Card> newDeck() {
     return Stream.of(Suit.values())
     .flatMap(suit -> Stream.of(Rank.values())
-                      .map(rank -> new Card(suit, rank)))
+                      .map(rank -> new Card(suit, rank))) // for 문 2개를 람다 중첩으로 대체
     .collect(toList());
 }
 ```
 
 ## 결론
 
-반복문을 스트림으로 바꾸고 싶은 유혹이 들 때가 있지만, 복잡한 작업에는 스트림과 반복문을 적절히 조합하는 게 최선이다. 즉, 기존 코드는 스트림을 사용하도록 리팩터링하고 리팩토링 새 코드가 더 나아 보일 때만 반영하는게 좋다.
+- 스트림을 반환하는 메서드는 복수형를 쓰자, 예, primes()
+
+- 스트림이 적절하지 않은 타입도 있다. 예, char.
+
+- 스트림으로 병렬 처리할 때 성능이 안좋을 수 있으니 주의하자
+
+- 스트림 내 람다 이름은 readabilty 에 큰 영향을 주니, 네이밍 잘하자
+
+- 반복문을 스트림으로 바꾸고 싶은 유혹이 들 때가 있지만, 복잡한 작업에는 스트림과 반복문을 적절히 조합하는 게 최선이다. 즉, 기존 코드는 스트림을 사용하도록 리팩터링하고 리팩토링 새 코드가 더 나아 보일 때만 반영하는게 좋다.
