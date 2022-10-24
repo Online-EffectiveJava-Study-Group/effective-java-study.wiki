@@ -65,7 +65,7 @@
 - [박태영](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/taeyoung-week05)
   - 아이템 34. int 상수 대신 열거 타입을 사용하라
 
-# 5주차
+# 6주차
 - [김유철](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoochul-week06)
   - 아이템 48. 스트림 병렬화는 주의해서 적용하라
 - [강대혁](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/daehyeok-week06)
@@ -73,4 +73,4 @@
 - [박태영](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/taeyoung-week06)
   - ㅁ
 - [장서윤](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/seoyoon-week06)
-  - ㅁ
+  - 아이템 30. 이왕이면 제네릭 메서드로 만들라
