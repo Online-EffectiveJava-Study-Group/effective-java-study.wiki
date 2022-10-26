@@ -71,6 +71,6 @@
 - [강대혁](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/daehyeok-week06)
   - ㅁ
 - [박태영](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/taeyoung-week06)
-  - ㅁ
+  - 아이템 37. ordinal 인덱싱 대신 EnumMap을 사용하라
 - [장서윤](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/seoyoon-week06)
   - 아이템 30. 이왕이면 제네릭 메서드로 만들라
