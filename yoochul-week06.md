@@ -54,7 +54,7 @@ public class MersennePrimes {
 
 - 안전 실패는 병렬화한 파이프라인이 사용하는 mappers, filters, 혹은 프로그래머가 제공한 다른 함수 객체가 명세대로 동작하지 않을 때 벌어질 수 있다.
 - Stream 명세는 이때 사용하는 함수 객체에 관한 엄중한 규약을 정의해놨다. Stream의 reduce 연산에 건네 지는 accumulator와 combiner 함수는 결합법칙을 만족하고,  간섭받지 않고, 상태를 갖지 않아야 한다 (associative, non-interfering, stateless)
-- [[Stateful vs Stateless](https://stackoverflow.com/questions/45052161/what-is-the-difference-between-a-stateful-and-a-stateless-lambda-expression)](https://stackoverflow.com/questions/45052161/what-is-the-difference-between-a-stateful-and-a-stateless-lambda-expression)
+- [Stateful vs Stateless](https://stackoverflow.com/questions/45052161/what-is-the-difference-between-a-stateful-and-a-stateless-lambda-expression)
   - stateless: state(상태)에 종속되지 않아 호출하면 항상 동일한 결과를 얻을 수 있는 함수
 
 ## 스트림 병렬화 효과가 좋은 예
