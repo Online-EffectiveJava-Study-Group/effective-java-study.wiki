@@ -20,7 +20,7 @@ https://foflzla12.gitbook.io/yoochul-kim/book_study/modern-java-in-action/7#7.3-
 - Probable Prime 뜻 = 소수
 - 코드 분석
   - 메르센 소수를 만족하는 수들을 찾는다
-  - 메르센 소수를 만족한다고 모두 소수가 아니다. (예, 2047) 그래서 (isProbablePrime 사용해) 그 중 소수를 찾는다.
+  - 메르센 소수를 만족한다고 모두 소수가 아니다. (예, (2047)[https://metanumbers.com/2047]) 그래서 (isProbablePrime 사용해) 그 중 소수를 찾는다.
 - 다음 코드가 병렬화가 가능할지 생각해보자.
   - 숫자 범위를 10k 단위로 쪼개서 계산?  
 - parallel() 을 붙혀보면, 10초 정도면 끝나는 프로그램이 cpu 90%를 차지하다가 1시간이 지나 강제 종료가 된다
