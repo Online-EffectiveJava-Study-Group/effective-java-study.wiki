@@ -119,5 +119,4 @@ public class ParallelPrimeCounting {
 
 - 무작위 수들로 이뤄진 스트림을 병렬화하려거든 ThreadLocalRandom, Random 보다는 SplittableRandom 인스턴스를 사용하자.
   - @@@ [SplittableRandom 링크](https://www.baeldung.com/java-generating-random-numbers#4-javautilsplittablerandom)
-  - 
 - SplittableRandom은 이를 위해 설계된 것이라 병렬화하면 성능이 선형으로 증가한다.
