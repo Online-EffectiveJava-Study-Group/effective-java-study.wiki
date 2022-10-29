@@ -1,14 +1,13 @@
 # 아이템48 스트림 병렬화는 주의해서 적용하라
 
-https://foflzla12.gitbook.io/yoochul-kim/book_study/modern-java-in-action/7#7.3-spliterator
-
-- 주류 언어 중, 동시성 프로그래밍 측면에서 자바는 항상 앞서갔다.
-  처음 릴리스된 1996년 스레드, 동기화, wait/notify 지원
-  자바 5, 동시성 컬렉션인 java.util.concurrent 라이브러리와 실행자(Executor) 프레임워크 지원
-  자바 7, 고성능 병렬 분해(parallel decom-position) 프레임워크 fork-join 패키지 추가
-  자바 8, parallel 메서드만 한 번 호출하면 파이프라인을 병렬 실행할 수 있는 스트림 지원
-- 자바로 동시성 프로그램을 작성하기가 점점 쉬워지고는 있지만, 올바르고 빠르게 작성하는 일은 어렵다.
-- 동시성 프로그래밍을 할 때는 안전성(**safety**)과 응답 가능(**liveness**) 상태를 유지하기위해 애써야한다.
+### 예상치 못한 결과 예 1
+```java
+public static void main(String[] args) {
+    List<Integer> listOfNumbers = Arrays.asList(1, 2, 3, 4);
+    int sum = listOfNumbers.parallelStream().reduce( 5, Integer::sum);
+    System.out.println("sum: " + sum);
+}
+```
 
 ## 스트림 병렬화가 어려운 사례
 
@@ -63,7 +62,7 @@ public class MersennePrimes {
 
 - 대체로 스트림의 소스가 ArrayList, HashMap, HashSet, ConcurrentHashMap의 인스턴스거나 배열, int 범위, long 범위일 때 병렬화의 효과가 가장 좋다.
   - 좋은 이유?
-    - 해당 자료구조들은 원소들을 순차적으로 실행할 때 `참조 지역성`(locality of reference)이 뛰어나다. (이웃한 원소의 참조들이 메모리에 연속해서 저장되어 있다는 뜻)
+    - 해당 자료구조들은 원소들을 순차적으로 실행할 때 `참조 지역성`([locality of reference](https://javagoal.com/wp-content/uploads/2020/08/42.png))이 뛰어나다. (이웃한 원소의 참조들이 메모리에 연속해서 저장되어 있다는 뜻)
     - 해당 자료구조들은 데이터를 원하는 크기로 정확하고 손쉽게 나눌 수 있어, 일을 다수의 스레드에 분배하기 좋다는 특징이 있다.
       (나누는 작업은 Spliterator가 담당하며, Splitertor 객체는 Stream이나 Iterable의 Spliterator 메서드로 얻어올 수 있다.)
   - @@@@@@@@@@ [Spliterator](https://foflzla12.gitbook.io/yoochul-kim/book_study/modern-java-in-action/7#7.3-spliterator)
