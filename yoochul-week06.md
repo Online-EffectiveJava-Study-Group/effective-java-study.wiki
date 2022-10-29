@@ -59,14 +59,14 @@ public class MersennePrimes {
 
 ## 스트림 병렬화 효과가 좋은 예
 
-@@@@@ Baeldung ([[When to Use a Parallel Stream in Java](https://www.baeldung.com/java-when-to-use-parallel-stream)](https://www.baeldung.com/java-when-to-use-parallel-stream)) 참고
+@@@@@ Baeldung ([When to Use a Parallel Stream in Java](https://www.baeldung.com/java-when-to-use-parallel-stream) 참고
 
 - 대체로 스트림의 소스가 ArrayList, HashMap, HashSet, ConcurrentHashMap의 인스턴스거나 배열, int 범위, long 범위일 때 병렬화의 효과가 가장 좋다.
   - 좋은 이유?
     - 해당 자료구조들은 원소들을 순차적으로 실행할 때 `참조 지역성`(locality of reference)이 뛰어나다. (이웃한 원소의 참조들이 메모리에 연속해서 저장되어 있다는 뜻)
     - 해당 자료구조들은 데이터를 원하는 크기로 정확하고 손쉽게 나눌 수 있어, 일을 다수의 스레드에 분배하기 좋다는 특징이 있다.
       (나누는 작업은 Spliterator가 담당하며, Splitertor 객체는 Stream이나 Iterable의 Spliterator 메서드로 얻어올 수 있다.)
-  - @@@@@@@@@@ [[Spliterator](https://foflzla12.gitbook.io/yoochul-kim/book_study/modern-java-in-action/7#7.3-spliterator)](https://foflzla12.gitbook.io/yoochul-kim/book_study/modern-java-in-action/7#7.3-spliterator)
+  - @@@@@@@@@@ [Spliterator](https://foflzla12.gitbook.io/yoochul-kim/book_study/modern-java-in-action/7#7.3-spliterator)
 
 > 참조 지역성이 낮으면 스레드는 데이터가 주 메모리에서 캐시 메모리로 전송되어 오기를 기다리며 시간을 낭비한다. 따라서 참조 지역성은 다량의 데이터를 처리하는 벌크 연산을 병렬화할 때 중요하다. 참조 지역성이 가장 뛰어난 자료구조는 기본 타입의 배열이다 (예, new int[]). 참조가 아닌 데이터 자체가 메모리에 연속해서 저장되기 때문이다.
 
@@ -119,6 +119,6 @@ public class ParallelPrimeCounting {
 ## 무작위 수 스트림과 병렬화
 
 - 무작위 수들로 이뤄진 스트림을 병렬화하려거든 ThreadLocalRandom, Random 보다는 SplittableRandom 인스턴스를 사용하자.
-  - @@@ [[SplittableRandom 링크](https://www.baeldung.com/java-generating-random-numbers)](https://www.baeldung.com/java-generating-random-numbers)
+  - @@@ [SplittableRandom 링크](https://www.baeldung.com/java-generating-random-numbers)
   - 
 - SplittableRandom은 이를 위해 설계된 것이라 병렬화하면 성능이 선형으로 증가한다.
