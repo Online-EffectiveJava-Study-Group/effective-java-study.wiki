@@ -69,7 +69,7 @@
 - [김유철](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoochul-week06)
   - 아이템 48. 스트림 병렬화는 주의해서 적용하라
 - [강대혁](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/daehyeok-week06)
-  - 아이템 65. 리플렉션보다는 인터페이스를 사용하라
+  - 아이템 62. 다른 타입이 적절하다면 문자열 사용을 피하라
 - [박태영](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/taeyoung-week06)
   - 아이템 37. ordinal 인덱싱 대신 EnumMap을 사용하라
 - [장서윤](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/seoyoon-week06)
