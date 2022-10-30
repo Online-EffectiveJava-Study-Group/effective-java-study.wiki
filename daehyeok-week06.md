@@ -39,13 +39,16 @@ class PhoneNumber {
 - 잘못된 예시
 ```java
 public class ThreadLocal {
-    private ThreadLocal() { } //객체생성불가
+    private ThreadLocal() { }
     
-    //현 스레드의 값을 키로 구분해 저장
-    public static void set(String key, Object value);
-    
-    //(키가 가리키고 있는) 현 스레드의 값을 반환한다.
-    public static Object get(String key);
+    public static void set(String key, Object value) {
+        //현 스레드의 값을 키로 구분해 저장;
+    }
+        
+    public static Object get(String key)
+    {
+        //(키가 가리키고 있는) 현 스레드의 값을 반환;
+    }
 }
 ```
 #### 문제점
@@ -71,3 +74,5 @@ public class ThreadLocal {
 
     public static void set(Key key, Object value);
     public static Object get(Key key);
+}
+```
