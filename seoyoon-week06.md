@@ -78,27 +78,7 @@ public static <E> Set<E> union(Set<E> s1, Set<E> s2) {
 
 ### 제네릭 싱글턴 팩터리 패턴
 
-- 불변 객체를 여러 타입으로 활용할 수 있게 만들어야 할 때 제네릭 싱글턴 팩터리를 사용한다.
-
-```java
-public static final List EMPTY_LIST = new EmptyList<>();
-
-@SuppressWarnings("unchecked")
-public static final <T> List<T> emptyList() {
-    return (List<T>) EMPTY_LIST;
-}
-```
-
-- 위 코드는 제네릭 싱글턴 팩터리인 `Collections.emptyList()`이다.
-- 제네릭은 런타임에 타입 소거되므로 하나의 객체를 어떤 타입으로든 매개변수화할 수 있다. 이렇게 하려면 요청한 타입 매개 변수에 맞게 매번 그 객체의 타입을 바꿔주는 정적 팩터리를 만들어야 한다.
-  - 예) `Collections.reverseOrder`, `Collections.emptySet`
-
-
-
-### 항등함수를 담은 클래스
-
 - 제네릭 싱글턴 팩터리 패턴으로 입력 값을 수정 없이 그대로 반환하는 항등함수를 구현해보자
-- 항등함수 객체는 상태가 없으니 요청할 때 마다 새로 생성하는 것은 낭비다.
 
 ```java
 private static UnaryOperator<Object> IDENTITY_FN = (t) -> t;
