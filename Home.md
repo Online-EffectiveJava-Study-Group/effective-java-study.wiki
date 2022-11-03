@@ -75,7 +75,7 @@
 - [장서윤](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/seoyoon-week06)
   - 아이템 30. 이왕이면 제네릭 메서드로 만들라
 
-# 6주차
+# 7주차
 - [강대혁](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/daehyeok-week07)
   - A
 - [박태영](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/taeyoung-week07)
