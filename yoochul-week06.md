@@ -1,13 +1,31 @@
 # 아이템48 스트림 병렬화는 주의해서 적용하라
 
-### 예상치 못한 결과 예 1
-```java
-public static void main(String[] args) {
-    List<Integer> listOfNumbers = Arrays.asList(1, 2, 3, 4);
-    int sum = listOfNumbers.parallelStream().reduce( 5, Integer::sum);
-    System.out.println("sum: " + sum);
-}
-```
+`축소(reduction)`는 병렬화에서 중요한 종단 연산이다. 축소는 파이프라인에서 만들어진 모든 원소를 하나로 합치는 작업으로, Stream의 reduce 메서드 중 하나, 혹은 min,max,count,sum 같이 완성된 형태로 제공되는 메서드 중 하나를 선택해서 수행한다. anyMatch, allMatch, noneMatch 처럼 조건에 맞으면 바로 반환되는 메서드도 병렬에 적합하다. 다만, 가변 축소(mutable reduction)를 수행하는 Stream의 collect 메서드는 컬렉션을 합치는 부담이 커서 병렬화에 부적합하다.
+
+병렬 스트림이 수행내되는 내부 인프라 구조를 알기위해 [Fork/Join 프레임워크](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoochul-week06/Fork/Join%20%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC)를 알아야 한다.
+
+## Stream reduce의 주요 개념
+
+- Identity, Accumulator, Combiner
+
+- **Identity**: 초기값
+
+- **Accumulator**
+
+  ```java
+  Arrays.asList(1, 2, 3, 4, 5, 6)
+                  .stream()
+                  .reduce(0, (subtotal, element) -> subtotal + element);
+  ```
+
+- **Combiner** 
+
+  - 스트림이 병렬로 실행될 때 Java 런타임은 스트림을 여러 하위 스트림으로 분할합니다. 이러한 경우, 우리는 서브스트림의 결과를 단일 결과로 결합하는 함수를 사용해야 합니다. 즉, combiner.
+
+  ```java
+  List<Integer> ages = Arrays.asList(25, 30, 45, 28, 32);
+  int computedAges = ages.parallelStream().reduce(0, (a, b) -> a + b, Integer::sum);
+  ```
 
 ## 스트림 병렬화가 어려운 사례
 
@@ -16,19 +34,14 @@ public static void main(String[] args) {
   - 예
     - 소수: 2, 3, 5, 7, 11, ...
     - 메르센 소수: 3, 7, 31, 127, ...
-- Probable Prime 뜻 = 소수
-- 코드 분석
-  - 메르센 소수를 만족하는 수들을 찾는다
-  - 메르센 소수를 만족한다고 모두 소수가 아니다. (예, [2047](https://metanumbers.com/2047)) 그래서 (isProbablePrime 사용해) 그 중 소수를 찾는다.
 - 다음 코드가 병렬화가 가능할지 생각해보자.
   - 숫자 범위를 10k 단위로 쪼개서 계산?  
 - parallel() 을 붙혀보면, 10초 정도면 끝나는 프로그램이 cpu 90%를 차지하다가 1시간이 지나 강제 종료가 된다
   - 오작동하여 safety를 잃었고, 응답 없어 종료되어 liveness를 잃었다. 
-- 문제는 스트림 라이브러리가 이 파이프라인을 병렬화하는 방법을 찾지 못한다. 
+  - 스트림 라이브러리가 이 파이프라인을 병렬화하는 방법을 찾지 못했다
 - 병렬화가 안되는 코드 2가지 특징
   - 데이터 소스가 `Stream.iterate` 사용
   - 중간 연산으로 `limit`을 사용
-    - 파이프라인 병렬화는 limit을 다룰 때 CPU 코어가 남는다면 원소를 몇 개 더 처리한 후 제한된 개수 이후의 결과를 버려도 아무런 해가 없다고 가정한다.
   - 아래 코드는 두 문제 모두 지님
 
 ```java
@@ -38,31 +51,43 @@ import static java.math.BigInteger.*;
 
 public class MersennePrimes {
     static Stream<BigInteger> primes() {
+        // ProbablePrime = 소수
         return Stream.iterate(TWO, BigInteger::nextProbablePrime);
     }
 
     public static void main(String[] args) {
         // 20개 메르센 소수 생성 
-        primes().map(p -> TWO.pow(p.intValueExact()).subtract(ONE))
-                .filter(mersenne -> mersenne.isProbablePrime(50))
+        primes().map(p -> TWO.pow(p.intValueExact()).subtract(ONE)) // 메르센 소수를 만족하는 수들을 찾는다
+                .filter(mersenne -> mersenne.isProbablePrime(50)) // 메르센 소수를 만족한다고 모두 소수가 아니다. (예, 2047) 추가로 소수를 찾는다.
                 .limit(20)
                 .forEach(mp -> System.out.println(mp.bitLength() + ": " + mp));
     }
 }
 ```
 
-- 안전 실패는 병렬화한 파이프라인이 사용하는 mappers, filters, 혹은 프로그래머가 제공한 다른 함수 객체가 명세대로 동작하지 않을 때 벌어질 수 있다.
-- Stream 명세는 이때 사용하는 함수 객체에 관한 엄중한 규약을 정의해놨다. Stream의 reduce 연산에 건네 지는 accumulator와 combiner 함수는 결합법칙을 만족하고,  간섭받지 않고, 상태를 갖지 않아야 한다 (associative, non-interfering, stateless)
-- [Stateful vs Stateless](https://stackoverflow.com/questions/45052161/what-is-the-difference-between-a-stateful-and-a-stateless-lambda-expression)
-  - stateless: state(상태)에 종속되지 않아 호출하면 항상 동일한 결과를 얻을 수 있는 함수
+> **규약** [자료](https://www.baeldung.com/java-stream-reduce#Reducing-in-parallel)
+>
+> - Stream의 reduce 연산에 건네 지는 accumulator와 combiner 함수는 associative, non-interfering, stateless 해야한다.
+>   - associative - 피연산자의 순서에 영향을 받지 않습니다
+>   - non-interfering - 작업이 기존 데이터에 영향을 미치지 않습니다.
+>   - stateless and deterministic - 작업에 상태가 없고 주어진 입력에 대해 동일한 출력을 생성합니다.
 
-## 스트림 병렬화 효과가 좋은 예
+
+
+
+
+
+
+
+
+
+## 스트림 병렬화에 좋은 사례
 
 @@@@@ Baeldung ([When to Use a Parallel Stream in Java](https://www.baeldung.com/java-when-to-use-parallel-stream) 참고
 
 - 대체로 스트림의 소스가 ArrayList, HashMap, HashSet, ConcurrentHashMap의 인스턴스거나 배열, int 범위, long 범위일 때 병렬화의 효과가 가장 좋다.
   - 좋은 이유?
-    - 해당 자료구조들은 원소들을 순차적으로 실행할 때 `참조 지역성`([locality of reference](https://javagoal.com/wp-content/uploads/2020/08/42.png))이 뛰어나다. (이웃한 원소의 참조들이 메모리에 연속해서 저장되어 있다는 뜻)
+    - 해당 자료구조들은 원소들을 순차적으로 실행할 때 `참조 지역성`([locality of reference](https://javagoal.com/wp-content/uploads/2020/08/42.png)이 뛰어나다. (이웃한 원소의 참조들이 메모리에 연속해서 저장되어 있다는 뜻)
     - 해당 자료구조들은 데이터를 원하는 크기로 정확하고 손쉽게 나눌 수 있어, 일을 다수의 스레드에 분배하기 좋다는 특징이 있다.
       (나누는 작업은 Spliterator가 담당하며, Splitertor 객체는 Stream이나 Iterable의 Spliterator 메서드로 얻어올 수 있다.)
   - @@@@@@@@@@ [Spliterator](https://foflzla12.gitbook.io/yoochul-kim/book_study/modern-java-in-action/7#7.3-spliterator)
@@ -73,22 +98,11 @@ public class MersennePrimes {
 - 스트림 안의 원소 수와 원소당 수행되는 코드 줄 수를 곱해서 `최소 수십만은 되어야 성능 향상`을 맛볼 수 있다.
 - 보통 병렬 스트림 파이프라인도 공통의 포크, 조인풀에서 수행되므로 (같은 스레드 풀 사용), 잘못된 파이프라인 하나가 시스템의 다른 부분의 성능까지 악영향을 줄 수 있다.
 
-## 스트림 파이프라인의 종단 연산
-
-- 스트림 파이프라인의 종단 연산의 동작 방식 또한 병렬 수행 효율에 영향을 준다.
-
-### 병렬화에 적합한 종단 연산
-
-- 종단 연산 중 병렬화에 가장 적합한 것은 `축소(reduction)`다.
-  축소는 파이프라인에서 만들어진 모든 원소를 하나로 합치는 작업으로, Stream의 reduce 메서드 중 하나, 혹은 min,max,count,sum 같이 완성된 형태로 제공되는 메서드 중 하나를 선택해서 수행한다. anyMatch, allMatch, noneMatch 처럼 조건에 맞으면 바로 반환되는 메서드도 병렬에 적합하다.
-
-### 병렬화에 부적합한 종단 연산
-
-- 가변 축소(mutable reduction)를 수행하는 Stream의 collect 메서드는 컬렉션을 합치는 부담이 커서 병렬화에 부적합하다.
-
 ## 스트림 파이프라인 병렬화가 효과를 발휘하는 사례
 
-- 아래 코드는 스트림 파이프라인 병렬화 효과를 제대로 발휘하는 소수 계산 파이프라인 예제이다.
+- LongStream, IntStream 과 같은 사례는 스트림 파이프라인 병렬화 효과를 제대로 발휘할 수 잇다.
+- 기본형 long을 직업 사용하므로, 박싱과 언박싱 오버헤드 없고, 쉽게 청크로 분할할 수 있는 숫자 범위를 생성 해준다.
+  - 예, 1~20을 1-5, 6-10, 11-15, 16-20 로 분할
 
 ```java
 public class ParallelPrimeCounting {
