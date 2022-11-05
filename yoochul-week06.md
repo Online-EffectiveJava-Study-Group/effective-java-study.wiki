@@ -1,8 +1,16 @@
 # 아이템48 스트림 병렬화는 주의해서 적용하라
 
-`축소(reduction)`는 병렬화에서 중요한 종단 연산이다. 축소는 파이프라인에서 만들어진 모든 원소를 하나로 합치는 작업으로, Stream의 reduce 메서드 중 하나, 혹은 min,max,count,sum 같이 완성된 형태로 제공되는 메서드 중 하나를 선택해서 수행한다. anyMatch, allMatch, noneMatch 처럼 조건에 맞으면 바로 반환되는 메서드도 병렬에 적합하다. 다만, 가변 축소(mutable reduction)를 수행하는 Stream의 collect 메서드는 컬렉션을 합치는 부담이 커서 병렬화에 부적합하다.
+- 주류 언어 중, 동시성 프로그래밍 측면에서 자바는 항상 앞서갔다.
+  처음 릴리스된 1996년 스레드, 동기화, wait/notify 지원
+  자바 5, 동시성 컬렉션인 java.util.concurrent 라이브러리와 실행자(Executor) 프레임워크 지원
+  자바 7, 고성능 병렬 분해(parallel decom-position) 프레임워크 포크-조인 패키지 추가
+  자바 8, parallel 메서드만 한 번 호출하면 파이프라인을 병렬 실행할 수 있는 스트림 지원
+- 자바로 동시성 프로그램을 작성하기가 점점 쉬워지고는 있지만, 올바르고 빠르게 작성하는 일은 어렵다.
+- 동시성 프로그래밍을 할 때는 안전성(safety)과 응답 가능(liveness) 상태를 유지하기위해 애써야한다.
 
-병렬 스트림이 수행내되는 내부 인프라 구조를 알기위해 [Fork/Join 프레임워크](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoochul-week06/Fork/Join%20%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC)를 알아야 한다.
+파이프라인에서 만들어진 모든 원소를 하나로 합치는 작업인 `축소(reduction)`는 스트림 병렬화에서 중요한 종단 연산이다. 
+
+병렬 스트림이 수행내되는 내부 인프라 구조를 알기위해 [Fork/Join 프레임워크](https://foflzla12.gitbook.io/yoochul-kim/book_study/modern-java-in-action/7#7.2-fork-join)를 알아야 한다.
 
 ## Stream reduce의 주요 개념
 
@@ -15,7 +23,7 @@
   ```java
   Arrays.asList(1, 2, 3, 4, 5, 6)
                   .stream()
-                  .reduce(0, (subtotal, element) -> subtotal + element);
+                  .reduce(0, (subtotal, num) -> subtotal + num);
   ```
 
 - **Combiner** 
@@ -23,9 +31,14 @@
   - 스트림이 병렬로 실행될 때 Java 런타임은 스트림을 여러 하위 스트림으로 분할합니다. 이러한 경우, 우리는 서브스트림의 결과를 단일 결과로 결합하는 함수를 사용해야 합니다. 즉, combiner.
 
   ```java
-  List<Integer> ages = Arrays.asList(25, 30, 45, 28, 32);
-  int computedAges = ages.parallelStream().reduce(0, (a, b) -> a + b, Integer::sum);
+  Arrays.asList(1, 2, 3, 4, 5, 6)
+    .parallelStream()
+    .reduce(0, (a, b) -> a + b, Integer::sum);
   ```
+
+- Accumulator와 Combiner 차이는?
+
+  - [Combiner는 병렬에서만 작동한다.](https://beomseok95.tistory.com/219)
 
 ## 스트림 병렬화가 어려운 사례
 
@@ -73,30 +86,22 @@ public class MersennePrimes {
 >   - stateless and deterministic - 작업에 상태가 없고 주어진 입력에 대해 동일한 출력을 생성합니다.
 
 
-
-
-
-
-
-
-
-
 ## 스트림 병렬화에 좋은 사례
-
-@@@@@ Baeldung ([When to Use a Parallel Stream in Java](https://www.baeldung.com/java-when-to-use-parallel-stream) 참고
 
 - 대체로 스트림의 소스가 ArrayList, HashMap, HashSet, ConcurrentHashMap의 인스턴스거나 배열, int 범위, long 범위일 때 병렬화의 효과가 가장 좋다.
   - 좋은 이유?
-    - 해당 자료구조들은 원소들을 순차적으로 실행할 때 `참조 지역성`([locality of reference](https://javagoal.com/wp-content/uploads/2020/08/42.png)이 뛰어나다. (이웃한 원소의 참조들이 메모리에 연속해서 저장되어 있다는 뜻)
-    - 해당 자료구조들은 데이터를 원하는 크기로 정확하고 손쉽게 나눌 수 있어, 일을 다수의 스레드에 분배하기 좋다는 특징이 있다.
-      (나누는 작업은 Spliterator가 담당하며, Splitertor 객체는 Stream이나 Iterable의 Spliterator 메서드로 얻어올 수 있다.)
-  - @@@@@@@@@@ [Spliterator](https://foflzla12.gitbook.io/yoochul-kim/book_study/modern-java-in-action/7#7.3-spliterator)
+    - 해당 자료구조들은 원소들을 순차적으로 실행할 때 `참조 지역성`([locality of reference](https://javagoal.com/wp-content/uploads/2020/08/42.png)]이 뛰어나다. (이웃한 원소의 참조들이 메모리에 연속해서 저장되어 있다는 뜻)
+    - 해당 자료구조들은 데이터를 원하는 크기로 정확하고 **손쉽게 나눌 수 있어**, 일을 다수의 스레드에 분배하기 좋다는 특징이 있다. (나누는 작업은 Spliterator가 담당하며, Splitertor 객체는 Stream이나 Iterable의 Spliterator 메서드로 얻어올 수 있다.)
+  - [Spliterator](https://foflzla12.gitbook.io/yoochul-kim/book_study/modern-java-in-action/7#7.3-spliterator) - 자세한 것은 모던자바 7장 참고
 
 > 참조 지역성이 낮으면 스레드는 데이터가 주 메모리에서 캐시 메모리로 전송되어 오기를 기다리며 시간을 낭비한다. 따라서 참조 지역성은 다량의 데이터를 처리하는 벌크 연산을 병렬화할 때 중요하다. 참조 지역성이 가장 뛰어난 자료구조는 기본 타입의 배열이다 (예, new int[]). 참조가 아닌 데이터 자체가 메모리에 연속해서 저장되기 때문이다.
 
 - 직접 구현한 Stream, Iterable, Collection이 병렬화의 이점을 제대로 누리게 하고 싶다면 **Spliterator 메서드를 반드시 재정의**하고 결과 스트림의 병렬화 성능을 강도 높게 테스트하라.
 - 스트림 안의 원소 수와 원소당 수행되는 코드 줄 수를 곱해서 `최소 수십만은 되어야 성능 향상`을 맛볼 수 있다.
-- 보통 병렬 스트림 파이프라인도 공통의 포크, 조인풀에서 수행되므로 (같은 스레드 풀 사용), 잘못된 파이프라인 하나가 시스템의 다른 부분의 성능까지 악영향을 줄 수 있다.
+- 보통 병렬 스트림 파이프라인도 공통의 Fork/Join 풀에서 수행되므로 (같은 스레드 풀 사용), 잘못된 파이프라인 하나가 시스템의 다른 부분의 성능까지 악영향을 줄 수 있다. (무슨말?)
+
+- 추가 자료 
+  - [When to Use a Parallel Stream in Java](https://www.baeldung.com/java-when-to-use-parallel-stream) 
 
 ## 스트림 파이프라인 병렬화가 효과를 발휘하는 사례
 
@@ -105,32 +110,36 @@ public class MersennePrimes {
   - 예, 1~20을 1-5, 6-10, 11-15, 16-20 로 분할
 
 ```java
-public class ParallelPrimeCounting {
-    //병렬화 전
-    static long pi1(long n){
-        return LongStream.rangeClosed(2, n)
-                .mapToObj(BigInteger::valueOf)
-                .filter(i -> i.isProbablePrime(50))
-                .count();
-    }
+public static void main(String[] args) {
+  // 워밍업 코드
+  IntStream.range(0,100_000_000)
+    .parallel().sum();
+  IntStream.range(0,100_000_000)
+    .sum();
 
-    //병렬화 후
-    static long pi2(long n) {
-        return LongStream.rangeClosed(2, n)
-                .parallel()
-                .mapToObj(BigInteger::valueOf)
-                .filter(i -> i.isProbablePrime(50))
-                .count();
-    }
+  long beforeTime1 = System.currentTimeMillis();
 
-    public static void main(String[] args) {
-        System.out.println(pi1(10_000_000));
-    }
+  IntStream.range(0,100_000_000)
+    .sum();
+
+  long afterTime1 = System.currentTimeMillis();
+  long secDiffTime1 = (afterTime1 - beforeTime1);
+  System.out.println("순차 걸린 시건: " + secDiffTime1);
+
+  long beforeTime2 = System.currentTimeMillis();
+
+  IntStream.range(0,100_000_000)
+    .parallel()
+    .sum();
+
+  long afterTime2 = System.currentTimeMillis();
+  long secDiffTime2 = (afterTime2 - beforeTime2);
+  System.out.println("병렬 걸린 시건: " + secDiffTime2);
 }
 ```
 
 ## 무작위 수 스트림과 병렬화
 
 - 무작위 수들로 이뤄진 스트림을 병렬화하려거든 ThreadLocalRandom, Random 보다는 SplittableRandom 인스턴스를 사용하자.
-  - @@@ [SplittableRandom 링크](https://www.baeldung.com/java-generating-random-numbers#4-javautilsplittablerandom)
+  - [SplittableRandom 링크](https://www.baeldung.com/java-generating-random-numbers#4-javautilsplittablerandom)
 - SplittableRandom은 이를 위해 설계된 것이라 병렬화하면 성능이 선형으로 증가한다.
