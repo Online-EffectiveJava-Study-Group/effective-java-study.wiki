@@ -1,33 +1,33 @@
 # 아이템 72. 표준 예외를 사용하라.
 ## 표준 예외를 재사용하는 경우의 장점
-1. 다른 개발자들이 내가 개발한 API를 익히고 사용하기 쉬워진다.
+#### 1. 다른 개발자들이 내가 개발한 API를 익히고 사용하기 쉬워진다.
 - 표준 예외를 사용하면 이미 많은 사람들에게 익숙해진 규약을 그대로 따르기 때문에 다른 사람들이 익히고 사용하기 쉬워진다.
-2. 읽기 쉬워진다.
+#### 2. 읽기 쉬워진다.
 - 낯선 예외보다는 익숙한 예외를 사용하므로 읽기 쉬워지고 예외를 빠르게 파악할 수 있다.
-3. 메모리 사용량 및 클래스를 적재하는 시간이 줄어든다.
+#### 3. 메모리 사용량 및 클래스를 적재하는 시간이 줄어든다.
 - 표준 예외를 사용하면 예외 클래스를 별도로 만들지 않아도 된다. 따라서 메모리 사용량과 클래스 적재 시간이 줄어든다.
 
 ## 주로 재사용되는 예외
-1. NullPointerException
+#### 1. NullPointerException
 - null을 허용하지 않는 메서드에 null을 건넸을 때 발생하는 예외
 
-2. IndexOutOfBoundsException
+#### 2. IndexOutOfBoundsException
 인덱스의 범위를 넘어섰을 때 발생하는 예외
 
-3. IllegalArgumentException
+#### 3. IllegalArgumentException
 호출자가 부적절한 값을 인수로 넘길 때 던지는 예외
 관례상 null이 들어오면 IllegalArgumentException보다는 NullPointerException을 던진다.
 시퀀스의 범위를 넘는 값이 들어오면 IllegalArgumentException보다는 IndexOutOfBoundsException을 던진다.
  
-4. IllegalStateException
+#### 4. IllegalStateException
 대상 객체의 상태가 호출된 메서드 수행에 적합하지 않을 때 던지는 예외
 ex) 초기화되지 않은 객체를 사용하려 할 때
 
-5. ConcurrentModificationException
+#### 5. ConcurrentModificationException
 단일 스레드에서 사용하려고 설계한 객체를 여러 스레드가 동시에 수정하려 할 때 던지는 예외
 실제로 동시 수정을 안정적으로 검출할 방법이 없기 때문에 일반적으로 문제가 생길 가능성 정도만 알려주는 역할로 쓰인다.
  
-6. UnsupportedOperationException
+#### 6. UnsupportedOperationException
 클라이언트가 호출한 메서드를 지원하지 않을 때 발생하는 예외
 대부분 자신이 정의한 메서드를 모두 지원하기 때문에 흔히 쓰이는 예외는 아니다.
 ex) add만 가능한 List의 구현 객체에 remove 요청을 할 경우 발생
