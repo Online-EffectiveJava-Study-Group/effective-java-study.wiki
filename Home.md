@@ -84,3 +84,13 @@
   - 아이템 31. 한정적 와일드카드를 사용해 API 유연성을 높이라
 - [김유철](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoochul-week06)
   - 아이템 48. 스트림 병렬화는 주의해서 적용하라
+
+# 8주차
+- [강대혁](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/daehyeok-week08)
+  - ㅁ
+- [박태영](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/taeyoung-week08)
+  - ㅁ
+- [장서윤](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/seoyoon-week08)
+  - ㅁ
+- [김유철](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoochul-week08)
+  - ㅁ
