@@ -8,29 +8,41 @@
 - 표준 예외를 사용하면 예외 클래스를 별도로 만들지 않아도 된다. 따라서 메모리 사용량과 클래스 적재 시간이 줄어든다.
 
 ## 주로 재사용되는 예외
-#### 1. NullPointerException
-null을 허용하지 않는 메서드에 null을 건넸을 때 발생하는 예외
-
-#### 2. IndexOutOfBoundsException
-인덱스의 범위를 넘어섰을 때 발생하는 예외
-
-#### 3. IllegalArgumentException
-호출자가 부적절한 값을 인수로 넘길 때 던지는 예외
-관례상 null이 들어오면 IllegalArgumentException보다는 NullPointerException을 던진다.
+#### 1. IllegalArgumentException
+호출자가 부적절한 값을 인수로 넘길 때 던지는 예외<br>
+관례상 null이 들어오면 IllegalArgumentException보다는 NullPointerException을 던진다.<br>
 시퀀스의 범위를 넘는 값이 들어오면 IllegalArgumentException보다는 IndexOutOfBoundsException을 던진다.
- 
-#### 4. IllegalStateException
+
+#### 2. IllegalStateException
 대상 객체의 상태가 호출된 메서드 수행에 적합하지 않을 때 던지는 예외<br>
 ex) 초기화되지 않은 객체를 사용하려 할 때
+
+#### 3. NullPointerException
+null을 허용하지 않는 메서드에 null을 건넸을 때 발생하는 예외<br>
+이 또한 잘못된 인자에 대한 에러이고 IllegalArgumentException을 사용해야하는 것이 아닌가?
+관례적으로, null에 대해서는 IllegalArgumentException이 아니라 NullPointerException을 사용
+
+#### 4. IndexOutOfBoundsException
+인덱스의 범위를 넘어섰을 때 발생하는 예외
+잘못된 인자에 대한 에러이므로 IllegalArgumentException을 사용해야하는 것이 아닌가? <br>
+인덱스가 허용범위를 넘어간 경우에 대해서는 IllegalArgumentException이 아니라 IndexOutOfBoundsException를 사용
 
 #### 5. ConcurrentModificationException
 단일 스레드에서 사용하려고 설계한 객체를 여러 스레드가 동시에 수정하려 할 때 던지는 예외<br>
 실제로 동시 수정을 안정적으로 검출할 방법이 없기 때문에 일반적으로 문제가 생길 가능성 정도만 알려주는 역할로 쓰인다.
- 
+
 #### 6. UnsupportedOperationException
 클라이언트가 호출한 메서드를 지원하지 않을 때 발생하는 예외<br>
 대부분 자신이 정의한 메서드를 모두 지원하기 때문에 흔히 쓰이는 예외는 아니다.<br>
-ex) add만 가능한 List의 구현 객체에 remove 요청을 할 경우 발생
+ex) List객체를 생성하지 않고 초기화하는 경우
+```java
+public static void main(String[] args) {
+	List<String> tempList = Arrays.asList("aaa");
+	System.out.println(tempList);
+		
+	tempList.add("bbb");
+}
+```
 
 ## 다른 상황에 재사용할 수 있는 예외
 ### 복소수나 유리수를 다루는 객체를 다룰 때 사용할 수 있는 예외
@@ -46,8 +58,3 @@ ex) Integer 파라미터 자리에 String이 오는 경우 발생
 
 #### 2. 예외의 이름뿐 아니라 예외가 던져지는 맥락이 부합할 때만 예외를 재사용하자.<br>
 상황에 부합한다면 항상 표준 예외를 재사용하는 것이 좋다. 다만, 예외 이름과 예외 상황이 부합할 때만 표준 예외를 재사용해야 한다.
-
-## 어떤 예외 처리를 해야할 지 애매한 경우
-위 예외의 주요 쓰임이 상호 배타적이지 않기 때문에 어떤 것을 사용할 지 선택하기 어려울 때가 있다.<br>
-ex) 카드 덱을 표현하는 객체에서 카드를 뽑아 나눠주는 메서드에 덱에 남아 있는 카드보다 많은 값을 건넸다면 어떤 예외를 던져야 할까?<br>
--> 인수 값이 무엇이든 어차피 실패했을 거라면 IllegalStateException을, 그렇지 않으면 IllegalArgumentException을 던지면 된다.
