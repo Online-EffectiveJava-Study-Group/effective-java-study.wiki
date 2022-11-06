@@ -77,7 +77,7 @@
 
 # 7주차
 - [강대혁](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/daehyeok-week07)
-  - A
+  - 아이템 72. 표준 예외를 사용하라.
 - [박태영](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/taeyoung-week07)
   - 아이템 39. 명명 패턴보다 애너테이션을 사용하라
 - [장서윤](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/seoyoon-week07)
