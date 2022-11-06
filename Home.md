@@ -93,4 +93,4 @@
 - [장서윤](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/seoyoon-week08)
   - ㅁ
 - [김유철](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoochul-week08)
-  - ㅁ
+  - 아이템 32. 제네릭과 가변인수를 함께 쓸 때는 신중하라
