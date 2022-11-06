@@ -9,7 +9,7 @@
 
 ## 주로 재사용되는 예외
 #### 1. NullPointerException
-- null을 허용하지 않는 메서드에 null을 건넸을 때 발생하는 예외
+null을 허용하지 않는 메서드에 null을 건넸을 때 발생하는 예외
 
 #### 2. IndexOutOfBoundsException
 인덱스의 범위를 넘어섰을 때 발생하는 예외
