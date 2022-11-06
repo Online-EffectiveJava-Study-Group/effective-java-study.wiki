@@ -40,6 +40,14 @@
 
   - [Combiner는 병렬에서만 작동한다.](https://beomseok95.tistory.com/219)
 
+
+> **규약** [자료](https://www.baeldung.com/java-stream-reduce#Reducing-in-parallel)
+>
+> - Stream의 reduce 연산에 건네 지는 accumulator와 combiner 함수는 associative, non-interfering, stateless 해야한다.
+>   - associative - 피연산자의 순서에 영향을 받지 않습니다
+>   - non-interfering - 작업이 기존 데이터에 영향을 미치지 않습니다.
+>   - stateless and deterministic - 작업에 상태가 없고 주어진 입력에 대해 동일한 출력을 생성합니다.
+
 ## 스트림 병렬화가 어려운 사례
 
 - 메르센 소수란?
@@ -77,13 +85,6 @@ public class MersennePrimes {
     }
 }
 ```
-
-> **규약** [자료](https://www.baeldung.com/java-stream-reduce#Reducing-in-parallel)
->
-> - Stream의 reduce 연산에 건네 지는 accumulator와 combiner 함수는 associative, non-interfering, stateless 해야한다.
->   - associative - 피연산자의 순서에 영향을 받지 않습니다
->   - non-interfering - 작업이 기존 데이터에 영향을 미치지 않습니다.
->   - stateless and deterministic - 작업에 상태가 없고 주어진 입력에 대해 동일한 출력을 생성합니다.
 
 
 ## 스트림 병렬화에 좋은 사례
