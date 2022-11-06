@@ -18,12 +18,12 @@
 ex) 초기화되지 않은 객체를 사용하려 할 때
 
 #### 3. NullPointerException
-null을 허용하지 않는 메서드에 null을 건넸을 때 발생하는 예외<br>
+null을 허용하지 않는 메서드에 null을 건넸을 때 발생하는 예외 <br>
 이 또한 잘못된 인자에 대한 에러이고 IllegalArgumentException을 사용해야하는 것이 아닌가?
 관례적으로, null에 대해서는 IllegalArgumentException이 아니라 NullPointerException을 사용
 
 #### 4. IndexOutOfBoundsException
-인덱스의 범위를 넘어섰을 때 발생하는 예외
+인덱스의 범위를 넘어섰을 때 발생하는 예외<br>
 잘못된 인자에 대한 에러이므로 IllegalArgumentException을 사용해야하는 것이 아닌가? <br>
 인덱스가 허용범위를 넘어간 경우에 대해서는 IllegalArgumentException이 아니라 IndexOutOfBoundsException를 사용
 
