@@ -144,3 +144,9 @@ public static void main(String[] args) {
 - 무작위 수들로 이뤄진 스트림을 병렬화하려거든 ThreadLocalRandom, Random 보다는 SplittableRandom 인스턴스를 사용하자.
   - [SplittableRandom 링크](https://www.baeldung.com/java-generating-random-numbers#4-javautilsplittablerandom)
 - SplittableRandom은 이를 위해 설계된 것이라 병렬화하면 성능이 선형으로 증가한다.
+
+## 결론
+- 병렬화를 해서 성능이 더 안좋을 수 있으니 직접 구현 후 성능체크를 해보자.
+- 적절한 자료구조 사용 (ArrayList Yes, LinkedList No)
+- 병렬에서 기본자료형 스트림 사용 추천 (IntStream)
+- N*Q 에서 Q 즉 하나 요소 처리에 드는 비용이 높은 경우 병렬에서 성능이 좋게 나올수 있따
