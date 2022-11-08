@@ -86,11 +86,11 @@
   - 아이템 48. 스트림 병렬화는 주의해서 적용하라
 
 # 8주차
-- [강대혁](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/daehyeok-week08)
-  - ㅁ
 - [박태영](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/taeyoung-week08)
   - ㅁ
 - [장서윤](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/seoyoon-week08)
-  - ㅁ
+  - 아이템 47. 반환 타입으로는 스트림보다 컬렉션이 낫다
 - [김유철](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoochul-week08)
   - 아이템 32. 제네릭과 가변인수를 함께 쓸 때는 신중하라
+- [강대혁](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/daehyeok-week08)
+  - ㅁ
