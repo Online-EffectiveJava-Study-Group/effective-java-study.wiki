@@ -87,7 +87,7 @@
 
 # 8주차
 - [박태영](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/taeyoung-week08)
-  - ㅁ
+  - 아이템 73. 추상화 수준에 맞는 예외를 던지라
 - [장서윤](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/seoyoon-week08)
   - 아이템 47. 반환 타입으로는 스트림보다 컬렉션이 낫다
 - [김유철](https://github.com/Online-EffectiveJava-Study-Group/effective-java-study/wiki/yoochul-week08)
