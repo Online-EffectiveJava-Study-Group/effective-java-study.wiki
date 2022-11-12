@@ -2,10 +2,19 @@
 
 ## 요약
 
+- [특징: 배열 vs 제너릭](https://bit.ly/3g3Y2Q7)
+  - 배열 - 런타임에 실체화 
+  - 제너릭 - 런타임에 소거 (ArrayList<String>이 ArrayList가 됨)
+    - 컴파일 시점 타입을 안전하게 검사해줌
 - 가변인수(varargs)와 제네릭은 궁합이 좋지 않다. 
 - 배열과 제네릭의 타입 규칙이 서로 다르기 때문이다.
+  - 배열 - 공변 
+    - 컴파일 가능 - `Object[] obj = new String[]; `
+  - 제너릭 - 불공변
+    - 컴파일 에러 - `ArrayList<Object> objectList = new ArrayList<String>();` 
+  - 추가 자료 - [JAVA 제네릭 배열을 생성하지 못하는 이유](https://bit.ly/3NYUefE)
+- 제너릭 배열 사용시 단점 
   - 제너릭 varargs 사용시 배열의 참조를 노출하여 추상화가 완벽하지 못하다. 
-  - [[JAVA 제네릭 배열을 생성하지 못하는 이유](https://pompitzz.github.io/blog/Java/whyCantCreateGenericsArray.html#%E1%84%8C%E1%85%A6%E1%84%82%E1%85%A6%E1%84%85%E1%85%B5%E1%86%A8%E1%84%80%E1%85%AA-%E1%84%87%E1%85%A2%E1%84%8B%E1%85%A7%E1%86%AF%E1%84%8B%E1%85%B4-%E1%84%8E%E1%85%A1%E1%84%8B%E1%85%B5%E1%84%8C%E1%85%A5%E1%86%B7)](https://pompitzz.github.io/blog/Java/whyCantCreateGenericsArray.html#%E1%84%8C%E1%85%A6%E1%84%82%E1%85%A6%E1%84%85%E1%85%B5%E1%86%A8%E1%84%80%E1%85%AA-%E1%84%87%E1%85%A2%E1%84%8B%E1%85%A7%E1%86%AF%E1%84%8B%E1%85%B4-%E1%84%8E%E1%85%A1%E1%84%8B%E1%85%B5%E1%84%8C%E1%85%A5%E1%86%B7)
 - 그럼에도 제너릭 varargs 가 존재하는 이유는? 유용하기때문
 
 ## 타입 규칙의 차이: 배열 vs 제네릭
@@ -14,129 +23,128 @@
 - 제네릭은 **불공변**이다.
 
 ```java
-// 실행 중에 문제를 일으킴
+// 런타임 에러
 Object[] objectArray = new Long[1];
 objectArray[0] = "hello"; // ArrayStoreException 예외 발생
 
-// 컴파일 되지 않는 코드
-List<Object> ol = new ArrayList<Long>(); // 자료형 불일치
+// 컴파일 에러
+List<Object> ol = new ArrayList<Long>(); 
 ol.add("hello");
 ```
 
-제너릭 가변인수를 사용하게 될 경우 제네릭 타입의 근간인 타입 안전성을 위태롭게 할 수 있다.
+이러한 타입 규칙의 차이는, **제네릭**이 주는 컴파일 시점 타입 에러를 잡을 수 있는 **타입 안정성**이라는 근간을 흔들 수 있다.
+
+아래는 **제너릭 가변인수**를 사용한 **예시**인데, stringLists를 인수로 받을때 Ojbect[]로 컴파일러가 자동으로 변환해준다. 이 스트링 리스트를 objects에 담고 int를 넣어주어 힙을 오염 시켰는데, 컴파일 시점에 에러가 나지 않고 런타임에 ClassCastException 이 발생했다.
 
 ```java
-static void dangerous(List<String>... stringLists){
-    List<Integer> intList = List.of(42);
-    Object[] objects = stringLists;
-    objects[0] = intList; // 힙 오염 발생
-    String s = stringLists[0].get(0); // ClassCastException 
-    // 마지막 줄에 컴파일러가 생성한 형변환이 숨어 있어, 오류가 발생한다.
+public static void main(String[] args) {
+  dangerous(List.of("a","b","c"), List.of("d","e","f"));
+}
+
+static void dangerous(List<String>... stringLists){ 
+  List<Integer> intList = List.of(42);
+  Object[] objects = stringLists;
+  objects[0] = intList; // 힙 오염 발생
+  String s = stringLists[0].get(0); // ClassCastException (int -> String 형변환 시도)
+  // 마지막 줄에 컴파일러가 생성한 형변환이 숨어 있어, 오류가 발생한다.
 }
 ```
 
 이처럼 타입 안정성을 깨뜨리는데, 왜 제너릭 가변인수를 만들었을까??
 
+## 퀴즈
 
+다음 코드는 제너릭 가변인수 사용시 추상화가 완벽하지 못함을 보여주는 코드이다.
 
-다음 코드가 ClassCastException 이 나는 이유는 무엇일까?
-
-이유 - 부모타입 Object[] 을 자식타입 String[] 으로 형변환이 불가하기에
+이 코드에 **ClassCastException** 이 나는 이유는 무엇일까?
 
 ```java
-static <T> T[] toArray(T... args){
-    return args;
-}
-
-//T 타입 인수 3개를 받아 그중 2개를 무작위로 골라 담은 배열을 반환
-static <T> T[] pickTwo(T a, T b, T c){
+public class Main {
+  public static void main(String[] args){
+    String[] attributes = pickTwo("좋은", "빠른","저련함"); // 캐스팅 에러
+  }
+  
+  // 인수 3개를 받아 그중 2개를 무작위로 골라 담은 배열을 반환
+  static <T> T[] pickTwo(T a, T b, T c){
     switch(ThreadLocalRandom.current().nextInt(3)){
-        case 0: return toArray(a,b);
-        case 1: return toArray(a,c);
-        case 2: return toArray(b,c);
+      case 0: return toArray(a,b); // new Object[]{"좋은","빠른"}
+      case 1: return toArray(a,c); // new Object[]{"좋은","저련함"}
+      case 2: return toArray(b,c); // new Object[]{"빠른","저련함"}
     }
     throw  new AssertionError(); //도달할 수 없다.
-}
-
-public static void main(String[] args){
-    String[] attributes = pickTwo("좋은", "빠른","저련함");
-}
-```
-
-
-
-## 가변인수 기능은 배열을 노출하여 추상화가 완벽하지 못하다
-
-- 아래 예시는 배열의 참조를 노출하는 예시다.<br/>
-  varargs 매개변수 배열을 그대로 반환하여, 힙 오염을 이 메서드를 호출한 쪽의 콜스택으로까지 전이하는 결과를 맞는다.<br/>
-  toArray가 만드는 배열의 타입은 Object[]이다. <br/>
-  pickTwo에 어떤 타입의 객체를 넘기더라도 담을 수 있는 가장 구체적인 타입이기 때문이다. <br/>
-  따라서 main에서 attributes에 값이 저장될 때 컴파일러가 ClassCastException을 던진다.
-
-```java
-public class TypErrExam1 {
-    static <T> T[] toArray(T... args){
-        return args;
-    }
-
-    //T 타입 인수 3개를 받아 그중 2개를 무작위로 골라 담은 배열을 반환
-    static <T> T[] pickTwo(T a, T b, T c){
-        switch(ThreadLocalRandom.current().nextInt(3)){
-            // toArray 로 보내질때 컴파일러가 자동으로 2개 인수를 Object[]로 감싸 보낸다.
-                // toArray는 그대로 리턴하기에, 클라이언트에서 Object[] 를 받는다. 힙오염의 위험을 안겨준다?? 
-            case 0: return toArray(a,b); 
-            case 1: return toArray(a,c);
-            case 2: return toArray(b,c);
-        }
-        throw  new AssertionError(); //도달할 수 없다.
-    }
-
-    public static void main(String[] args){
-        String[] attributes = pickTwo("좋은", "빠른","저련함");
-    }
+  }
+  
+  static <T> T[] toArray(T... args){
+    return args;
+  }
 }
 ```
 
-## 그럼에도 제네릭 varargs 매개변수를 사용하는 이유
+<br/>
 
-- 제네릭 varargs 매개변수는 타입 안전하지는 않지만, 실무에서 유용하기 때문에 허용된다. 
-- 예시
+<br/>
+
+<br/>
+
+이유 - 부모타입 Object[] 을 자식타입 String[] 으로 형변환이 불가하기에. 
+
+자세히 설명하면, toArray() 가 호출될때 `new Object[]{"좋은","빠른"}` 처럼 Object 배열을 만들어 넘겨진다 (String이 아닌 Object로 변환되는 이유는, pickTwo에 어떤 타입의 객체를 넘기더라도 담을 수 있는 유연한 타입이기 때문이다 ). 그리고 toArray 메서드 안에서는 args를 바로 넘겨버리는 전달 역할만 하기에 결국 attributes 변수에 받게되는 값는 Object 배열인 것이다. Object를 String 으로 형변환 시도를 했기에 에러가 발생한 것이다.
+
+## 그럼에도 제네릭 가변인수를 사용하는 이유
+
+- 제네릭 varargs 매개변수는 타입 안전하지는 않지만, **실무에서 유용**하기 때문에 허용된다. 
+- 자바 API 중 제네릭 가변인수 예시
   - `Arrays.asList(T... a)`
   - `Collections.addAll(Collections<? super T> c, T... elements)`
   - `EnumSet.of(E first, E... rest)`
-- 제네릭 varargs 매개변수를 타입 안전하게 사용하는 방법은 존재한다. 
-  메서드가 배열에 아무것도 저장하지 않고, 그 배열의 참조가 밖으로 노출되지 않으면 된다. 
-  즉, varargs 매개변수 배열이 호출자로부터 그 메서드로 순수하게 인수들을 전달한는 일만 한다면 안전하다.
 
-- 하지만 메서드 선언시, 실체화 불가 타입으로 varargs 매개변수를 선언하면 컴파일러가 경고를 보내는 문제도 있다.
+## 제너릭 가변인수 안전하게 사용하기
 
-- 제네릭 가변인수 메서드의 호출자 쪽에서 발생하는 경고는 @SafeVarargs 애너테이션을 메서드에 달아 제거할 수 있다.
-  <br/> 자바 7 전에는 사용자가 이 경고들을 그냥 두거나 호출하는 곳마다 @SuppressWarnings("unchecked")
-  <br/> 애너테이션을 달아 경고를 숨겨야 했다.
+- 제너릭 가변인수를 **타입 안전하게 사용하는 2가지 방법**
+  - 가변인수 배열에 아무것도 저장하지 않는다.
+  - 그 배열(혹은 복제본)을 신뢰할 수 없는 코드에 노출하지 않는다.
+- **실체화 불가 타입**으로 가변인수를 선언하면 **컴파일러가 경고**를 보내는 문제 해결 방법
+  - **@SafeVarargs** 
+    - 안전한 가변인수라는 것을 알려줌
+  - 자버 7 이전 - **@SuppressWarnings("unchecked")**  
 
-- 메서드에 제네릭 (혹은 매개변수화된) varargs 매개변수를 사용하고자 한다면,<br/>
-  먼저 그 메서드가 타입 안전한지 확인한 다음 @SafaVarargs 애너테이션을 달아 사용하는 데 불편함을 없애야 한다.
-
-- 아래 코드는  임의 개수의 매개변수를 인수로 받아, 받은 순서대로 그 안의 모든 원소를 <br/>
-  하나의 리스트의 옮겨 담아 반환하는 것으로 문제를 해결한다.
-  해당 메서드에 사용자를 헷갈리게 하는 컴파일 경고를 없애기 위해 @SafeVarargs를 달거나, <br/>
-  varargs 매개변수를 List로 대체하자.
+제너릭 가변인수 작성시 이런식으로 작성해줘야 한다.
 
 ```java
-//toArray 대체 솔루션1
-@SafeVarargs
+// 모든 원소를 하나의 리스트의 옮겨 담아 반환
+@SafeVarargs // 메서드 사용자를 헷갈리게 하는 컴파일 경고를 없애기 위한 애너테이션
 static <T> List<T> flatten(List<? extends T>... lists){
-    List<T> result = new ArrayList<>();
+    List<T> result = new ArrayList<>(); // 새로 복사해서 넘겨주어 넘어온 리스트를 그대로 노출하지 않았다.
     for (List<? extends T> list : lists)
         result.addAll(list);
     return result;
 }
 
-//toArray 대체 솔루션2
+// @SafeVarargs 없이 사용
 static <T> List<T> flatten(List<List<? extends T>> lists){
     List<T> result = new ArrayList<>();
     for (List<? extends T> list : lists)
         result.addAll(list);
     return result;
+}
+```
+
+아래 코드는 위 퀴즈에서 본 toArray 대안이다.
+
+```java
+// 배열 없이 제너릭만 사용해서 타입 안전하다
+public class Main {
+  public static void main(String[] args){
+    List<String> attributes = pickTwo("좋은", "빠른","저련함"); 
+  }
+
+  static <T> List<T> pickTwo(T a, T b, T c) {
+    switch(rnd.nextInt(3)) {
+      case 0: return List.of(a, b);
+      case 1: return List.of(a, c);
+      case 2: return List.of(b, c);
+    }
+    throw new AssertionError();
+  }
 }
 ```
