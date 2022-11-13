@@ -23,11 +23,6 @@ public static <T> List<T> asList(T... a) {
 
 
 ## 요약
-
-- [특징: 배열 vs 제너릭](https://bit.ly/3g3Y2Q7)
-  - 배열 - 런타임에 실체화 
-  - 제너릭 - 런타임에 소거 (ArrayList<String>이 ArrayList가 됨)
-    - 컴파일 시점 타입을 안전하게 검사해줌
 - 가변인수(varargs)와 제네릭은 궁합이 좋지 않다. 
 - 배열과 제네릭의 타입 규칙이 서로 다르다.
   - 배열 - 공변 
@@ -35,6 +30,10 @@ public static <T> List<T> asList(T... a) {
   - 제너릭 - 불공변
     - 컴파일 에러 - `ArrayList<Object> objectList = new ArrayList<String>();` 
   - 추가 자료 - [JAVA 제네릭 배열을 생성하지 못하는 이유](https://bit.ly/3NYUefE)
+- [특징: 배열 vs 제너릭](https://bit.ly/3g3Y2Q7)
+  - 배열 - 런타임에 실체화 
+  - 제너릭 - 런타임에 소거 (ArrayList<String>이 ArrayList가 됨)
+    - 컴파일 시점 타입을 안전하게 검사해줌
 - 이러한 특징으로 제너릭 배열 사용시 단점이 존재한다.
 - 그럼에도 제너릭 가변인수가 존재하는 이유는? 유용하기때문
 
