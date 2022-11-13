@@ -36,8 +36,8 @@ public static <T> List<T> asList(T... a) {
     - 컴파일 에러 - `ArrayList<Object> objectList = new ArrayList<String>();` 
   - 추가 자료 - [JAVA 제네릭 배열을 생성하지 못하는 이유](https://bit.ly/3NYUefE)
 - 제너릭 배열 사용시 단점 
-  - 제너릭 varargs 사용시 배열의 참조를 노출하여 추상화가 완벽하지 못하다. 
-- 그럼에도 제너릭 varargs 가 존재하는 이유는? 유용하기때문
+  - 제너릭 가변인수 사용시 배열의 참조를 노출하여 추상화가 완벽하지 못하다. 
+- 그럼에도 제너릭 가변인수 가 존재하는 이유는? 유용하기때문
 
 ## 타입 규칙의 차이: 배열 vs 제네릭
 
