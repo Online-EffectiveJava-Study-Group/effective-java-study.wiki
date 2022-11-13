@@ -126,7 +126,7 @@ public class Main {
   - 그 배열(혹은 복제본)을 신뢰할 수 없는 코드에 노출하지 않는다.
      - 2번째 예시 처럼  `toArray(T... args)` 처럼 그대로 노출하지 말자.
 - **실체화 불가 타입**으로 가변인수를 선언하면 **컴파일러가 경고**를 보내는 문제 해결 방법
-  - **@SafeVarargs** 
+  - **[@SafeVarargs](https://www.baeldung.com/java-safevarargs)** 
     - 안전한 가변인수라는 것을 알려줌
   - 자버 7 이전 - **@SuppressWarnings("unchecked")**  
 
