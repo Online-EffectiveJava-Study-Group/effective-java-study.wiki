@@ -26,7 +26,7 @@
     - 그러나 특정값은 직접 검사하지 않는 이상 발견하기 쉽지 않다 (실패시 -1 반환하는 경우)
   
 
-
+  
 
 ## 아이템 73 요약 : 예외를 던질때 클라이언트를 고려하자
 
@@ -51,6 +51,9 @@
     } catch (LowerLevelException cause) { //저수준 예외를 잡아서
     	throw new HigherLevelException(cause); //고수준 예외로 실어보낸다
     }
+    
+    //클라이언트에서는 이렇게 예외를 꺼내볼수 있다
+    e.getCause()
     ```
     
   - 최선은 저수준 메서드가 성공하도록 하여 예외가 발생하지 않도록 하는 것 (매개변수를 아래 계층 메서드로 건네기 전에 미리 검사)
@@ -62,11 +65,11 @@
       - 상위 계층에서 조용히 처리해도 될만한 예외라면 API레벨에서 비검사예외로 제공하자
   
 
-
+  
 
 ## 업무에 적용해본 사례 : 스프링 계층에서 SQL예외 처리하기
 
-- 공통코드를 관리하는 화면/백단 소스를 개발하기 (PK/외래키 제약조건이 걸려있음)
+- 공통코드를 관리하는 화면/백단 소스를 개발하기 (PK/FK 제약조건이 걸려있음)
 - 동기와 협업해서 개발했는데 개발방향을 두고 서로 토론을 했었음
   - :dark_sunglasses: **제약조건을 걸어두었으니 SQL예외를 잡아서 처리하자**
     - 스프링에서 트랜잭션 롤백 기능일 제공하니 어차피 실패원자적임
@@ -86,6 +89,7 @@
   - 상태검사와 실제로직수행 사이에 데이터가 변경될 가능성이 있을까? 관리자용 화면이라 사용자가 많지 않아서 가능성 높지 않음.
   - 예외를 추상화해서 전달한 이유는 무엇일까? 스프링/DBMS가 독립적으로 예외를 처리할 수 있도록 추상화한것.
   - ==:fire:**getCause()로 예외를 꺼내보기**:fire:==
+    
     ```java
     - 이를테면, unique 제약조건을 걸어두면 [[Spring] Column unique 제약조건의 에러처리 삽질기](https://dadadamarine.github.io/java/spring/2019/04/19/spring-sqlException-처리.html)
       - MySQLIntegrityConstraintViolationException가 발생하는데
@@ -98,6 +102,11 @@
       - 스프링에서는 DBMS의 독립적인 처리를 위해(추상화를 위해)
       - DataAccessException의 하위 exception으로 DataIntegrityViolationException를 전달한다
     ```
-- **결언**
-  - 스프링 계층에서 SQL예외를 꺼낼때 무지 힘들었는데
-  - **"아이템 73. 추상화 수준에 맞는 예외를 던지라"**는 원칙 때문이었다.
+- **조금더 고민해볼만한 주제**
+  
+  - 좌석 중복 예약되는 오류 관련, [Service에서 DataIntegrityViolationException을 Catch 못함](https://taesan94.tistory.com/272)
+    - Service 내 메서드에서 try/catch를 작성했는데 예외가 잡히지 않음
+    - 영속성 저장(=트랜잭션 커밋)이 Service내 메서드가 종료되는 시점에 진행되므로
+    - 해당 예외를 잡으려면 Serivce보다 상위구문에서 try/catch 
+    - 또는 메서드 종료전 영속성 저장하는 로직으로 변경
+- **결언** : 예외처리를 할 때는 추상화수준을 고려해서 해야한다. getCause를 기억하자..
