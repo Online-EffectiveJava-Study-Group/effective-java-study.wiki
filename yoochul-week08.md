@@ -161,7 +161,7 @@ public class Main {
   }
 
   static <T> List<T> pickTwo(T a, T b, T c) {
-    switch(rnd.nextInt(3)) {
+    switch(ThreadLocalRandom.current().nextInt(3)) {
       case 0: return List.of(a, b);
       case 1: return List.of(a, c);
       case 2: return List.of(b, c);
