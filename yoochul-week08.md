@@ -1,4 +1,24 @@
 # 아이템32. 제네릭과 가변인수를 함께 쓸 때는 신중하라
+## 제너릭 가변인수?
+```java
+
+public static void main(String[] args){
+  List<String> strList1 = Arrays.asList("a", "b", "c");
+  List<String[]> strList2 = Arrays.asList(new String[]{"a", "b", "c"}, new String[]{"d", "e", "f"});
+  List<Integer> intList3 = Arrays.asList(1, 2, 3, 4);
+
+  System.out.println(strList1);
+  System.out.println("------------------");
+  strList2.forEach(ele-> System.out.println(Arrays.toString(ele)));
+  System.out.println("------------------");
+  System.out.println(intList3);
+}
+
+public static <T> List<T> asList(T... a) {
+    return new ArrayList<>(a);
+}
+```
+
 
 ## 요약
 
