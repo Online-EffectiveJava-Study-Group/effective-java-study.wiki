@@ -133,6 +133,13 @@ public class Main {
 제너릭 가변인수 작성시 이런식으로 작성해줘야 한다.
 
 ```java
+public static void main(String[] args){
+    String[] strArr1 = new String[]{"a", "b", "c"};
+    String[] strArr2 = new String[]{"d", "e", "f"};
+
+    List<String> flattenStrList = flatten(Arrays.asList(strArr1), Arrays.asList(strArr2));
+}
+
 // 모든 원소를 하나의 리스트의 옮겨 담아 반환
 @SafeVarargs // 메서드 사용자를 헷갈리게 하는 컴파일 경고를 없애기 위한 애너테이션
 static <T> List<T> flatten(List<? extends T>... lists){
