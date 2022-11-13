@@ -15,6 +15,7 @@ public static void main(String[] args){
     intList.forEach(element-> System.out.println(Arrays.toString(element)));
 }
 
+// 자바 API
 public static <T> List<T> asList(T... a) {
     return new ArrayList<>(a);
 }
