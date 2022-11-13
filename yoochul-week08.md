@@ -3,15 +3,16 @@
 ```java
 
 public static void main(String[] args){
-  List<String> strList1 = Arrays.asList("a", "b", "c");
-  List<String[]> strList2 = Arrays.asList(new String[]{"a", "b", "c"}, new String[]{"d", "e", "f"});
-  List<Integer> intList3 = Arrays.asList(1, 2, 3, 4);
+    String[] strArr1 = new String[]{"a", "b", "c"};
+    String[] strArr2 = new String[]{"d", "e", "f"};
+    List<String[]> strList = Arrays.asList(strArr1, strArr2);
+    int[][] intArr = {{1, 2, 3, 4}, {5, 6, 7}};
+    List<int[]> intList = Arrays.asList(intArr);
 
-  System.out.println(strList1);
-  System.out.println("------------------");
-  strList2.forEach(ele-> System.out.println(Arrays.toString(ele)));
-  System.out.println("------------------");
-  System.out.println(intList3);
+    System.out.println("------------------");
+    strList.forEach(element-> System.out.println(Arrays.toString(element)));
+    System.out.println("------------------");
+    intList.forEach(element-> System.out.println(Arrays.toString(element)));
 }
 
 public static <T> List<T> asList(T... a) {
