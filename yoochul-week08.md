@@ -134,10 +134,11 @@ public class Main {
 
 ```java
 public static void main(String[] args){
-    String[] strArr1 = new String[]{"a", "b", "c"};
-    String[] strArr2 = new String[]{"d", "e", "f"};
+    List<String> strList1 = Arrays.asList("a", "b", "c");
+    List<String> strList2 = Arrays.asList("d", "e", "f");
 
-    List<String> flattenStrList = flatten(Arrays.asList(strArr1), Arrays.asList(strArr2));
+    List<String> flattenStrList = flatten(strList1, strList2);
+    System.out.println(flattenStrList);
 }
 
 // 모든 원소를 하나의 리스트의 옮겨 담아 반환
